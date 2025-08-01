@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=2.5cm]{geometry}
+
+\usetikzlibrary{shapes,arrows,positioning}
+
+\title{Système d'Irrigation Intelligent Tunisien\\Architecture Backend et Communication}
+\author{Documentation Technique - Clanderyy}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Vue d'Ensemble du Système}
+Le système d'irrigation intelligent Clanderyy est déployé sur un Raspberry Pi et fournit une interface de contrôle via une API REST. Cette architecture permet une gestion efficace de l'irrigation à travers des applications web et mobile.
+
+\section{Architecture de Communication}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2.5cm]
+    % Styles
+    \tikzstyle{device}=[rectangle,rounded corners,draw=black,fill=blue!10,minimum width=2.5cm,minimum height=1.2cm]
+    \tikzstyle{api}=[rectangle,rounded corners,draw=black,fill=green!10,minimum width=2cm]
+    \tikzstyle{arrow}=[->,thick]
+    
+    % Composants
+    \node[device] (mobile) {Application Mobile};
+    \node[device] (web) [above=of mobile] {Interface Web};
+    \node[device] (raspberry) [left=of mobile] {Raspberry Pi};
+    \node[api] (api) [right=1cm of raspberry] {API REST};
+    
+    % Connexions
+    \draw[arrow] (mobile) -- (api);
+    \draw[arrow] (web) -- (api);
+    \draw[arrow] (api) -- (raspberry);
+    
+    % Labels
+    \node[below=0.2cm of mobile] {\small React Native};
+    \node[above=0.2cm of web] {\small HTML/CSS/JS};
+    \node[below=0.2cm of raspberry] {\small Flask Backend};
+\end{tikzpicture}
+\caption{Architecture de Communication du Système}
+\label{fig:communication}
+\end{figure}
+
+\section{Points d'Accès API (Endpoints)}
+
+\subsection{Structure des Points d'Accès}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+    % Styles
+    \tikzstyle{endpoint}=[rectangle,rounded corners,draw=black,fill=yellow!10,minimum width=4cm,minimum height=1.5cm]
+    
+    % Endpoints
+    \node[endpoint] (auth) {
+        \textbf{Authentification}
+        \\ /api/login
+        \\ /api/register
+    };
+    
+    \node[endpoint] (data) [right=2cm of auth] {
+        \textbf{Données}
+        \\ /api/latest-data
+        \\ /api/irrigation
+    };
+    
+    \node[endpoint] (system) [below=1.5cm of auth] {
+        \textbf{Système}
+        \\ /api/test
+        \\ /api/health
+    };
+    
+    % Connexions
+    \draw[->] (auth) -- (data);
+    \draw[->] (auth) -- (system);
+    \draw[->] (system) -- (data);
+\end{tikzpicture}
+\caption{Structure des Points d'Accès API}
+\label{fig:endpoints}
+\end{figure}
+
+\section{Calculs d'Irrigation}
+
+\subsection{Formules de Calcul}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+    % Styles
+    \tikzstyle{formula}=[rectangle,rounded corners,draw=black,fill=blue!5,minimum width=7cm,text width=6.5cm,align=center]
+    
+    % Formules
+    \node[formula] (irrigation) {
+        \textbf{Besoin en Irrigation (mm)}
+        \\ $Irrigation = (Capacité_{champ} - Humidité_{sol}) \times Profondeur_{racine}$
+        \\ où:
+        \\ $Capacité_{champ} = 0.5953$
+        \\ $Profondeur_{racine} = 250mm$
+    };
+    
+    \node[formula] (water) [below=1cm of irrigation] {
+        \textbf{Volume d'Eau (m³)}
+        \\ $Volume = (Surface_{champ} \times Irrigation_{mm}) \div 1000$
+        \\ où:
+        \\ $Surface_{champ} = 1000m^2$
+    };
+    
+    \node[formula] (cost) [below=1cm of water] {
+        \textbf{Coût Total (TND)}
+        \\ $Coût_{électricité} = Consommation_{kWh} \times 0.210$
+        \\ $Coût_{eau} = Volume_{m3} \times 0.200$
+        \\ $Coût_{total} = Coût_{électricité} + Coût_{eau}$
+    };
+\end{tikzpicture}
+\caption{Formules de Calcul d'Irrigation}
+\label{fig:formulas}
+\end{figure}
+
+\section{Flux de Données}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+    % Styles
+    \tikzstyle{process}=[rectangle,rounded corners,draw=black,fill=red!10,minimum width=3cm,minimum height=1cm]
+    \tikzstyle{flow}=[->,thick]
+    
+    % Processus
+    \node[process] (sensors) {Capteurs IoT};
+    \node[process] (raspberry) [right=of sensors] {Raspberry Pi};
+    \node[process] (processing) [right=of raspberry] {Traitement};
+    \node[process] (storage) [below=of raspberry] {Stockage};
+    \node[process] (clients) [right=of processing] {Applications};
+    
+    % Flux
+    \draw[flow] (sensors) -- (raspberry);
+    \draw[flow] (raspberry) -- (processing);
+    \draw[flow] (raspberry) -- (storage);
+    \draw[flow] (processing) -- (clients);
+    \draw[flow] (storage) -- (processing);
+\end{tikzpicture}
+\caption{Flux de Données du Système}
+\label{fig:dataflow}
+\end{figure}
+
+\section{Spécifications Techniques}
+\subsection{Configuration du Système}
+\begin{itemize}
+    \item \textbf{Pompe}: 5 HP, profondeur 100m
+    \item \textbf{Surface du Champ}: 1000m² (0.1 hectare)
+    \item \textbf{Efficacité de la Pompe}: 70\%
+    \item \textbf{Consommation Spécifique}: 0.389 kWh/m³
+\end{itemize}
+
+\subsection{Tarification Tunisienne}
+\begin{itemize}
+    \item \textbf{Prix de l'Électricité}: 0.210 TND/kWh
+    \item \textbf{Prix de l'Eau}: 0.200 TND/m³
+    \item \textbf{Émission CO₂}: 0.5 kg CO₂/kWh
+\end{itemize}
+
+\section{Sécurité et Communication}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+    % Styles
+    \tikzstyle{security}=[rectangle,rounded corners,draw=black,fill=green!10,minimum width=3cm,minimum height=1cm]
+    \tikzstyle{arrow}=[->,thick]
+    
+    % Éléments
+    \node[security] (auth) {Authentification JWT};
+    \node[security] (cors) [right=of auth] {CORS};
+    \node[security] (session) [below=of auth] {Gestion Sessions};
+    \node[security] (encrypt) [below=of cors] {Cryptage bcrypt};
+    
+    % Connexions
+    \draw[arrow] (auth) -- (cors);
+    \draw[arrow] (auth) -- (session);
+    \draw[arrow] (session) -- (encrypt);
+\end{tikzpicture}
+\caption{Mécanismes de Sécurité}
+\label{fig:security}
+\end{figure}
+\subsection{Fonctionnalités Communes}
+
+\subsubsection{Système de Notifications}
+Les deux interfaces (mobile et web) intègrent un système de notifications en temps réel pour :
+\begin{itemize}
+    \item Alertes de niveau d'humidité critique
+    \item Rappels d'irrigation programmée
+    \item Notifications de maintenance des capteurs
+    \item Alertes de consommation excessive
+\end{itemize}
+
+\subsubsection{Visualisation des Données}
+Les interfaces utilisent des bibliothèques de visualisation modernes :
+\begin{itemize}
+    \item Charts.js pour les graphiques interactifs
+    \item D3.js pour les visualisations complexes
+    \item Leaflet pour les cartes géographiques
+\end{itemize}
+
+
+\section{Journalisation et Gestion des Erreurs}
+\begin{itemize}
+    \item Journaux rotatifs avec niveau INFO
+    \item Catégorisation des erreurs
+    \item Surveillance des performances
+    \item Journalisation des incidents de sécurité
+\end{itemize}
+
+\end{document}

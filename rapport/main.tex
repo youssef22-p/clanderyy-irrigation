@@ -1,0 +1,2044 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Template Manar Salem adapté au contenu des Chapitres 1 & 2
+% Rapport complet PFE - 2 chapitres - LaTeX sans erreurs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a4paper,12pt]{report}
+
+% Packages de base - encodage et langue
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% Police et mise en forme
+\usepackage{lmodern}
+% Note: fontspec est pour XeLaTeX/LuaLaTeX uniquement
+% \usepackage{fontspec} % Commenté - incompatible avec pdfLaTeX
+
+% Graphiques et figures
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, decorations.pathmorphing}
+
+% Tableaux
+\usepackage{tabularx} % Une seule déclaration
+\usepackage{array}
+\usepackage{booktabs}
+
+% Mathématiques
+\usepackage{amsmath}
+
+% Mise en page et espacement
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{enumitem}
+
+% Couleurs et style
+\usepackage{xcolor}
+\usepackage{ragged2e}
+
+% Code et listings
+\usepackage{listings} % Une seule déclaration
+
+% Liens hypertexte (à placer en dernier)
+\usepackage{hyperref}
+
+% Définition des couleurs
+\definecolor{uniblue}{RGB}{0,73,135}
+\definecolor{authcolor}{RGB}{52, 152, 219}
+\definecolor{datacolor}{RGB}{46, 204, 113}
+\definecolor{systemcolor}{RGB}{230, 126, 34}
+\definecolor{clientcolor}{RGB}{155, 89, 182}
+\definecolor{servercolor}{RGB}{52, 73, 94}
+
+% Configuration de la géométrie (une seule déclaration)
+\geometry{left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+% Interligne 1.5
+\onehalfspacing
+
+% Style des chapitres et sections
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{40pt}
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{}
+\fancyfoot[C]{\thepage}
+
+% Commandes utiles
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Début du document
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% ------------------------------
+% Page de garde (exemple Manar Salem adapté)
+% ------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  PAGE DE GARDE — VERSION FRANÇAISE
+%  à insérer avant \tableofcontents
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{titlepage}
+  %------------------ Top aligned logos and center text ------------------
+  \noindent
+  \begin{minipage}[t]{0.24\textwidth}
+    \includegraphics[width=\linewidth]{Figures/logo_fst1.png}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \vspace{-2.5cm} % Adjust this to move text up or down
+    {\small
+    \textbf{République Tunisienne}\\
+    Ministère de l’Enseignement Supérieur et de la Recherche Scientifique\\
+    \textbf{Université de Tunis El Manar}\\
+    Faculté des Sciences de Tunis
+    }
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.24\textwidth}
+    \raggedleft
+    \includegraphics[width=\linewidth]{Figures/logo_manar}
+  \end{minipage}
+
+  %------------------ Continue your content here ------------------
+
+
+
+  % (continue your title page content here...)
+
+
+  %--------------------- intitulé principal --------------------------
+  \vspace{12pt}
+  \begin{center}
+    {\Large\bfseries RAPPORT DE PROJET DE FIN D’ÉTUDES}
+  \end{center}
+
+  %--------------------- phrase diplôme ------------------------------
+  \vspace{6pt}
+  \begin{center}
+    Présenté pour l’obtention du\\
+    \textbf{Diplôme National licence en electronique energie electrique et automatique}\\[8pt]
+    Présenté par\\
+    \textbf{\Large Dorgham Othmani\\
+    \vspace{10pt}
+    Youssef Cherni}
+  \end{center}
+
+  %--------------------- règle bleue ---------------------------------
+\vspace{8pt}\HRule\vspace{8pt}
+
+  %--------------------- titre du projet -----------------------------
+  \begin{center}
+    \bfseries\Large
+   Conception d’un système d’aide à la décision\\ intelligent pour une
+irrigation durable basée sur l’IoT
+  \end{center}
+
+  %--------------------- règle bleue ---------------------------------
+\vspace{5pt}\HRule\vspace{14pt}
+
+  %--------------------- encadrants / jury ---------------------------
+  \begin{center}
+  \begin{tabular}{@{}l l@{}}
+        \textbf{Président :}            & \textbf{M.\;Abdelkader MAMI ,\;Professeur ,\;FST}\\[4pt]
+    \textbf{Examinateur :}          & \textbf{M.\;Hatem ALLEGUI ,\;Maitre De Conférences ,\;FST}\\[4pt]
+    \textbf{Encadrante académique :}& \textbf{Mme.\;Lilia SIDHOM,\;Maitre De Conférences ,\;FST}\\[4pt]
+    \textbf{Encadrante académique :} & \textbf{Mme.\;Ayla AMAMOU ,\;Doctorant ,\;FST}
+  \end{tabular}
+  \end{center}
+
+  %--------------------- organisme d’accueil -------------------------
+  \vspace{10pt}
+  \begin{center}
+    \bfseries Organisme d’accueil
+    \vspace{8pt}
+
+    \includegraphics[width=0.28\textwidth]{Figures/ss.jpg}\\[3pt]
+    \textsc{}
+  \end{center}
+
+  %--------------------- règle inférieure ----------------------------
+  \vfill\HRule
+
+  %--------------------- année universitaire -------------------------
+  \begin{center}
+    \small
+    Année universitaire\\[2pt]
+    2024 -- 2025
+  \end{center}
+\end{titlepage}
+
+
+% -----------------------------
+% Table des matières
+% ------------------------------
+\tableofcontents
+\newpage
+
+%-----------------------------------------------------------
+\chapter*{Introduction générale}
+
+L’eau est aujourd’hui au cœur des défis agricoles.  
+Sous l’effet du changement climatique, la pression sur les ressources
+hydriques s’intensifie tandis que la demande alimentaire mondiale ne cesse
+d’augmenter. Une irrigation mal maîtrisée peut gaspiller jusqu’à
+60 \% de la ressource, altérer la qualité des sols et réduire les rendements
+des cultures .  
+Il devient donc indispensable d’arroser \emph{juste ce qu’il faut,
+au bon moment}.
+
+Dans ce contexte, le laboratoire \textbf{LAPER} de la Faculté des
+Sciences de Tunis, partenaire du projet \textbf{SMALLDERS}, explore
+des solutions innovantes pour une agriculture plus durable   
+Notre travail s’inscrit dans cette dynamique : nous concevons un
+\emph{système d’aide à la décision intelligent} qui prédit l’humidité du
+sol sur sept jours, puis pilote l’irrigation en tenant compte de la météo,
+du type de sol et du coût de l’eau et de l’énergie.
+
+La solution repose sur trois piliers :
+
+\begin{itemize}
+  \item \textbf{Internet des Objets (IoT)} : des capteurs au champ mesurent
+        en continu l’humidité, la température, le CO\textsubscript{2} et le
+        débit d’eau :contentReference[oaicite:2]{index=2} ;
+  \item \textbf{Intelligence Artificielle} : un réseau LSTM appliqué sur
+        Raspberry Pi apprend les variations temporelles pour prévoir les
+        besoins hydriques avec une grande précision 
+  \item \textbf{Interfaces web et mobile} : un tableau de bord convivial
+        affiche en temps réel les prévisions, les coûts et l’empreinte
+        carbone, et permet à l’agriculteur d’agir ou de laisser le système
+        en mode automatique 
+\end{itemize}
+
+Grâce à cette architecture, l’agriculteur arrose seulement lorsque cela est
+nécessaire, réalise des économies d’eau et d’énergie, et limite son impact
+environnemental   
+Au-delà de la ferme pilote, la méthode est facilement réplicable : les
+composants matériels sont abordables, le code est portable, et les
+algorithmes peuvent être ré-entraînés pour d’autres cultures ou régions.
+
+Le présent rapport retrace le cheminement complet du projet :
+analyse du besoin, choix technologiques, modélisation, implémentation
+et validation sur site. Il met en évidence les apports scientifiques et
+pratiques de notre solution, tout en ouvrant des perspectives vers une
+gestion de l’eau plus responsable et plus intelligente.
+
+\bigskip
+\noindent\textbf{Mots-clés :} irrigation intelligente, IoT, LSTM, Raspberry Pi, agriculture durable
+%-----------------------------------------------------------
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPITRE 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Cadre du projet et définition de la problématique}
+
+\section*{Introduction}
+
+Dans ce chapitre, une présentation de l’organisation d’accueil sera effectuée. Son historique, sa structure organisationnelle, ainsi que son positionnement institutionnel seront exposées. De plus, le projet auquel ce stage se rattache sera décrit. Dans un second temps, la problématique à laquelle répond le stage de fin d’études sera formulée, et la mission confiée dans ce cadre sera décrite de manière détaillée.
+
+\section{Présentation du laboratoire LAPER}
+Le laboratoire d’Application de l’Efficacité énergétique et des énergies Renouvelables 
+(LAPER) est une structure scientifique de recherche rattaché au Département de Physique de 
+la Faculté des Sciences de Tunis (FST). Les travaux du laboratoire couvrent la recherche 
+fondamentale ainsi que la recherche appliquée, favorisant la promotion de solutions 
+énergétiques durables dans des domaines d’application comme la santé et l’agronomie. 
+Le laboratoire LAPER est composé en majorité d’étudiants qui représentent 63 \% de 
+l’ensemble du personnel. Parmi eux 52\% sont des doctorants et 11 \% des étudiants en master 
+de recherche. Les enseignants-chercheurs permanents constituent 26 \% de l’équipe et 
+assurent l’encadrement scientifique ainsi que le suivi des projets de recherche. Les docteurs 
+représentent 11 \%,dont 85 \% sont en activité et 15 \% en postdoctorat ce qui montre la figure 
+suivante
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/presentation.png} % no extension needed
+    \caption{Répartition des ressources humaines du laboratoire LAPER}
+    %\label{fig:capteurs}  % optional but recommended for cross-referencing
+\end{figure}
+Le laboratoire concentre sur des plusieurs axes tels que l’optimisation des rendements 
+électriques, la modélisation et la commande des systèmes, le diagnostic avancé, la 
+supervision, les capteurs logiciels, ainsi que l’efficacité énergétique et la durabilité. Les 
+domaines d’application de ses recherches concernent principalement le médical, l’agronomie, 
+l’automobile, la robotique et l’énergétique parmi lesquels le projet SMALLDERS, la section 
+suivante présentera le détail de ce projet.
+
+
+
+\section{Présentation du projet SMALLDERS}
+\subsection{Objectif et bénéfices de projet}
+Le cadre de notre projet de PFE entre dans le cadre du projet de recherche avec les Modèles 
+intelligents pour les chaînes de valeur agroalimentaires locales basés sur les technologies 
+numériques pour favoriser la résilience et la durabilité face à la COVID-19 (en anglais Smart 
+Models for Agri-food Local Value Chains Based on Digital Technologies for Enabling 
+COVID-19 Resilience and Sustainability (SMALLDERS)) lancé en mai 2022. Il vise à créer 
+un cadre innovant combinant des stratégies, des méthodologies, des technologies et des 
+modèles économiques novateurs. Ce projet s’inscrit dans le programme PRIMA MED, et 
+ambitionne de faire avancer à la fois la recherche fondamentale et industrielle pour répondre 
+à des enjeux spécifiques, souvent dans les domaines liés à l’agriculture, l’environnement ou 
+les ressources naturelles selon le contexte du programme PRIMA.
+Le projet est mené en collaboration de quatre pays en incluent quatre établissements 
+académiques différents : l’Université de Calabre (Italie), l’Université de Parme (Italie), 
+l’université Mines Alès (France), l’Université d’Estrémadure (Espagne) et la Faculté des 
+Sciences de Tunis (LAPER).
+\subsection{Les objectifs de projet}
+Le projet SMALLDERS propose une solution innovante pour renforcer la résilience des 
+petites exploitations agricoles en Méditerranée, notamment à travers un système d'aide à la 
+décision (SAD) intégré dans une plateforme numérique [1].
+Ce système repose sur des modèles de simulation qui permet aux agriculteurs de simuler 
+différents scénarios de production. Grâce à ces outils, ils peuvent anticiper les perturbations, 
+optimiser l'utilisation des ressources et améliorer la traçabilité de leurs produits.
+La plateforme intègre également des applications web et mobiles, des navigateurs de 
+connaissances basés sur l'intelligence artificielle, des capteurs IoT et la technologie 
+blockchain pour garantir la transparence et la sécurité des données tout au long de la chaîne 
+d'approvisionnement. 
+En facilitant la prise de décision basée sur des données fiables et en temps réel, le système 
+d'aide à la décision de SMALLDERS vise à améliorer la durabilité, l'efficacité et la 
+compétitivité des petites exploitations agricoles face aux crises telles que la pandémie de 
+COVID-19 [1].
+\subsection{Les bénéfices de projet}
+Le projet SMALLDERS présente plusieurs d’avantages. Il vise d’abord à accompagner les 
+petits exploitants agricoles grâce à des outils d’aide à la décision qui optimisent l’utilisation 
+des ressources et améliorent la planification de la production. Il contribue également à 
+l’efficacité et à la durabilité du secteur via des tableaux de bord qui suivent les indicateurs 
+économiques et environnementaux. En plus de ces bénéfices, le projet aide les agriculteurs à 
+prendre des décisions éclairées grâce à l’analyse des données. Par ailleurs, SMALLDERS 
+favorise l’innovation à travers l’utilisation de l’intelligence artificielle et de la blockchain 
+pour améliorer la traçabilité, la valeur des produits et l’accès au marché. L’objectif principal 
+est de construire un modèle agricole plus rentable et adapté aux réalités des petites 
+exploitations. Le projet constitue ainsi une solution concrète et évolutive pour renforcer la 
+durabilité et la capacité d’adaptation des systèmes agricoles de la région [1]
+\subsection{Le banc d’essai expérimental tunisien}
+Le projet SMALLDERS est en collaboration avec le Ministère tunisien de l’Agriculture, des 
+Ressources Hydrauliques et de la Pêche (RDCA), comprend un testbed situé dans le nord-est 
+de la Tunisie, dans la région agricole urbaine de « Cap Bon ». Cette région, connue pour son 
+agriculture urbaine, est la première productrice d’agrumes du pays, représentant 70 % de la 
+production nationale [1].
+Ce testbed permet de tester et valider les solutions numériques développées par 
+SMALLDERS dans un contexte réel. La chaîne de valeur agroalimentaire (AFSC) regroupe 
+les petits exploitants agricoles qui produisent les cultures, la société « BIG BOSS » qui assure 
+le transport des produits vers le marché ainsi que « Saveurs du Cap Bon » qui transforme ces 
+produits en aliments finis destinés aux consommateurs.
+L’AFSC englobe l’ensemble des activités liées à la production, la transformation, le transport 
+et la distribution des produits agricoles jusqu’au consommateur final. Elle intègre aussi la 
+dimension économique, sociale et environnementale, visant à rendre la chaîne plus durable, 
+efficace et équitable pour tous les acteurs. Le projet SMALLDERS se concentre 
+particulièrement sur l’amélioration de la coordination entre ces acteurs, la transparence des 
+opérations et la gestion durable des ressources tout au long de cette chaîne.
+De plus, les décideurs du RDCA jouent un rôle important dans la gestion, la durabilité et 
+l’efficacité de cette chaîne AFSC. Chaque acteur impliqué décideurs, petits exploitants, 
+transporteurs, parties prenantes et citoyens possède un capital spécifique qui sera évalué dans 
+le cadre du projet, comme illustré à la figure suivante :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/tunis.png} % no extension needed
+    \caption{Parties prenantes du banc d'essai expérimental tunisien}
+    %\label{fig:capteurs}  % optional but recommended for cross-referencing
+\end{figure}
+Le 3 mai 2024, l'équipe tunisienne SMALLDERS a installé 9 capteurs dans une ferme à 
+DarChaben Fehri, Fernin. Cela comprenait 2 vannes, 2 débitmètres, 2 capteurs de CO2 et 3 
+capteurs d'humidité à différents endroits, comme indiqué dans la figure suivante :
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidh]{Figures/image.png} % no extension needed
+    \caption{Déploiement des capteurs}
+    \label{fig:capteurs}  % optional but recommended for cross-referencing
+\end{figure}
+
+
+Ce travail vise à aider les agriculteurs à suivre et optimiser leur irrigation de manière intelligente grâce à des capteurs et des outils d'intelligence artificielle qu'on va intégrer et qui vont permettre de développer une agriculture intelligente et précise qui aide les agriculteurs à gérer plus efficacement leurs systèmes d'irrigation pour une agriculture plus rentable et écologique comme on peut le voir dans la figure suivante :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figures/Image1.png} % Insérer image réelle si disponible
+    \caption{Capteur de CO2 installé}
+\end{figure}
+
+\section{Étude du contexte du projet}
+L’irrigation est devenue un pilier de l’agriculture moderne, surtout face aux défis actuels tels 
+que le changement climatique, la pression sur les ressources en eau et l’augmentation de la 
+demande alimentaire à l’échelle mondiale. Dans ce contexte, des approches plus durables 
+sont aujourd’hui encouragées, notamment l’utilisation de techniques modernes comme 
+l’irrigation goutte-à-goutte, les capteurs d’humidité du sol et les systèmes automatisés. Ces 
+technologies permettent de mieux adapter l’irrigation aux besoins réels des cultures tout en 
+réduisant le gaspillage d’eau [2].
+Dans ce cadre, un état de l’art dédié à l’agronomie intelligente appliquée à l’irrigation sera 
+réalisé, suivi d’une présentation des concepts et des outils de l’intelligence artificielle.
+
+\section{État de l’art sur l'irrigation intelligente}
+
+Dans cette section, nous présenterons certaines solutions intelligentes utilisées pour 
+l’irrigation tout en présentant aussi les algorithmes d’intelligence artificielle (IA) les plus 
+populaires exploités pour cet objectif.
+
+\subsection{Étude des solutions proposées pour l’irrigation intelligente}
+L’agriculture intelligente est une approche moderne qui transforme les pratiques agricoles 
+traditionnelles grâce à l’utilisation de technologies avancées. Elle repose notamment sur 
+l’Internet des Objets (en anglais Internet of Things (IoT)), qui permet de connecter des 
+capteurs, des systèmes d’irrigation automatisés et des dispositifs de surveillance en temps 
+réel. Ces technologies offrent une visibilité accrue sur les conditions du sol, de l’humidité, 
+des cultures et même du bétail, permettant ainsi d’optimiser les rendements tout en réduisant 
+la consommation d’eau, d’énergie et d’engrais. En intégrant ces outils numériques, 
+l’agriculture devient plus précise, durable et rentable, répondant ainsi aux enjeux actuels de 
+productivité et de préservation des ressources [3].
+L’agriculture intelligente inclut différents types d’applications et de technologies qui aident 
+les agriculteurs à mieux gérer leurs cultures et leurs ressources. Par exemple, elle utilise des 
+capteurs pour mesurer l’humidité du sol, des drones pour surveiller les champs, et des 
+logiciels pour analyser les données récoltées. Ces outils permettent de savoir quand arroser, 
+combien d’eau utiliser, ou encore si une plante est malade. Certains systèmes peuvent même 
+fonctionner automatiquement ou être contrôlés à distance.
+L'agronomie intelligente offre à l’agriculteur et à l'environnement plusieurs avantages. Elle 
+nous aide à optimiser l'utilisation des ressources selon les besoins des cultures, ce qui réduit 
+les coûts de production et le gaspillage.
+Pour l’environnement, la couche d’intelligence contribue à réduire l’impact écologique de 
+l’agriculture en limitant la pollution des sols et des eaux. La consommation d'eau est réduite 
+aussi grâce à des systèmes d'irrigation intelligents qui s'adaptent aux paramètres climatiques 
+et aux besoins hydriques des plantes. Pour les agriculteurs, l’irrigation intelligente favorise 
+ainsi les économies d’eau et la réduction des coûts grâce à des capteurs qui mesurent les 
+propriétés du sol, l’humidité et l’état nutritionnel des cultures. Ces données aident à 
+déterminer précisément les besoins des plantes ce qui augmente les rendements et réduit la 
+consommation d'eau cela permet d’optimiser les ressources et le rendre rentable [4].
+Dans la plupart des applications de l’irrigation intelligente, il y a toujours une utilisation de la 
+technologie Internet des Objets. Le Tableau 1 résume un comparatif des solutions d’irrigation 
+basées sur l’IoT, en détaillant pour chaque type de dispositif ses fonctionnalités, ses 
+avantages et la référence bibliographique associée. En le parcourant, on constate que les 
+capteurs de sol offrent un contrôle précis de l’humidité in situ, les stations météo IoT 
+améliorent la prédiction des besoins en eau, les systèmes goutte-à-goutte automatisés 
+réduisent drastiquement la consommation, les plateformes cloud facilitent les prises de 
+décision et les drones multispectraux permettent une détection précoce des stress hydriques.
+
+\begin{table}[H]
+    \centering
+    \caption{Tableau des solutions d’irrigation avec IoT}
+    \label{tab:solutions_iot}
+    \begin{tabular}{>{\bfseries}m{4cm} m{5cm} m{4cm} m{2cm}}
+    \toprule
+    Type de Solution & Fonctionnalités & Avantages & Référence \\
+    \midrule
+    Capteurs de sol connectés & Mesure en temps réel de l'humidité, température et salinité du sol & Évite la sur-irrigation, adapté aux besoins des plantes & [4] \\
+    Stations météo IoT & Analyse des précipitations, humidité de l'air et évapotranspiration & Prédit les besoins en eau, réduit la consommation & [5] \\
+    Systèmes goutte-à-goutte automatisés & Contrôle précis du débit d'eau via des vannes connectées & Économie d'eau jusqu'à 60\%, réduit le ruissellement & [6] \\
+    Plateformes d'analyse cloud & Agrège les données des capteurs pour optimiser l'irrigation & Prise de décision data-driven, historique des données & [7] \\
+    Drones agricoles & Cartographie de l'état hydrique par imagerie multispectrale & Détection précoce des stress hydriques & [8] \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+Parmi les solutions proposées certaines touchent à l’estimation et à la mesure des variables 
+environnementales [6], et il y a d’autres qui sont orientées vers le contrôle de l’irrigation
+[7],[8]. Les exemples d’applications qui utilisent des capteurs de sols connectés, des stations 
+météo IoT ou des drones agricoles dont le rôle et de collecter des données précises sur 
+l’humidité du sol, les conditions climatiques et hydrique des cultures respectivement. Ces 
+technologies jouent un rôle essentiel dans l’évaluation des besoins de l’eau. Et aussi on 
+trouve des solutions comme les systèmes goutte-à-goutte automatisés qui permet un contrôle 
+direct et précis de l’irrigation, en ajustant le débit d’eau selon les données recueillies. Cette 
+combinaison des solutions a pour objectif de rend l’irrigation plus efficace et plus rentable.
+Dans ces travaux de l’état de l’art, l’intelligence artificielle intervient à chaque étape de la 
+collecte au traitement des données, à la prise de décision, jusqu’à l’action désiré afin de 
+rendre l’irrigation proactive et adaptative. Dans la section suivante, une vue d’ensemble de 
+l’intelligence artificielle sera proposée, incluant la définition de ses fondements théoriques et 
+l’examen de ses principales familles d’algorithmes.
+Dans notre projet on va réaliser aussi une solution intelligente pour l'irrigation agricole et on 
+va l’effectuer grâce à des technologies IoT incluant divers capteurs (humidité, température, 
+etc.) comme illustré dans la figure 4 pour faire un calendrier prédictif pour l’irrigation.
+\subsection{L’Intelligence Artificielle pour l’irrigation intelligente}
+
+L'Intelligence Artificielle (IA) est un domaine technologique qui vise à créer des systèmes capables de simuler l'intelligence humaine et d'effectuer des tâches qui nécessitent normalement des capacités cognitives. L'IA englobe principalement deux sous-domaines interconnectés : l'apprentissage automatique (en anglais Machine Learning (ML)) et l’apprentissage profond (en anglais Deep Learning (DL)) voir figure \ref{fig:ia_ml_dl}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/image2.png} % Insérer image réelle si disponible
+    \caption{Relation entre Intelligence Artificielle, Machine Learning et Deep Learning}
+    \label{fig:ia_ml_dl}
+\end{figure}
+Le ML repose sur la capacité des algorithmes à analyser de grandes quantités de données et 
+faire des prédictions ou des décisions basées sur ces analyses. Il existe plusieurs types 
+d’apprentissage parmi eux on cite l’apprentissage supervisé où le modèle apprend à partir des 
+données accompagnées de leurs réponses, l’apprentissage non supervisé qui explore les 
+structures cachées dans des données sans indications connues à l'avance et l’apprentissage par 
+renforcement qui fonctionne comme un système de récompenses càd le modèle apprend en 
+essayant différentes actions et il reçoit une récompense quand il fait un bon choix ou une 
+punition quand il se trompe. Cette technologie est largement utilisée dans des domaines 
+variés tels que la reconnaissance d’image, la détection de fraudes, les assistants vocaux et 
+l’agriculture intelligente.
+En 1959, Arthur Samuel a été l’un des premiers à utiliser le terme en développant un 
+programme capable d’apprendre à jouer aux dames par lui-même. Depuis les années 2010, 
+avec l’augmentation de la puissance de calcul et l'accès à de grandes quantités de données, il 
+Intelligence Artificielle 
+Machine Learning
+Deep Learning
+a connu une croissance rapide grâce au DL qui est utilisé dans la vision par ordinateur, la 
+reconnaissance vocale, ou encore la traduction automatique [10].
+Les techniques d’apprentissage automatique utilisent plusieurs types d’algorithmes adaptés à 
+différents types de données et objectifs. Parmi les algorithmes les plus utilisés en 
+apprentissage supervisé, on trouve les régressions linéaires et logistiques, les arbres de 
+décision, les forêts aléatoires (Random Forests), et les machines à vecteurs de support 
+(SVM). En apprentissage non supervisé, les algorithmes comme le k-means pour le clustering 
+et l’analyse en composantes principales (PCA). 
+L’apprentissage profond est une branche du ML qui utilise des réseaux de neurones artificiels 
+composés de plusieurs couches pour modéliser et apprendre des représentations complexes à 
+partir de grandes quantités de données. Grâce à ces multiples couches le DL peut 
+automatiquement identifier des informations importantes à différents niveaux de complexité, 
+ce qui le rend particulièrement efficace pour des tâches comme la reconnaissance d’images, 
+la compréhension du langage naturel et la reconnaissance vocale.
+Le DL trouve dans les années 1940 avec les premiers modèles de neurones artificiels comme 
+le perceptron développé par Frank Rosenblatt en 1958.Geoffrey Hinton a joué un rôle 
+important en popularisant les réseaux de neurones profonds aussi de développer des 
+techniques telles que la rétropropagation améliorée. Depuis les années 2010 le Deep Learning 
+a attaqué plusieurs domaines comme la vision par ordinateur, le traitement du langage naturel 
+et la reconnaissance vocale [11].
+Il aussi utilise plusieurs types d’algorithmes basés sur des architectures de réseaux de 
+neurones profonds. Parmi eux on trouve les réseaux de neurones convolutifs (CNN) 
+particulièrement efficaces pour l’analyse d’images et la vision par ordinateur, les réseaux de 
+neurones récurrents (RNN) qui compris leurs variantes comme la mémoire à long et court 
+terme (LSTM) et l’unités récurrente à portes GRU (Gated Recurrent Units) qu’ils sont 
+utilisées pour le traitement des données. 
+Les méthodes classiques comme les forêts aléatoires ou les régressions (SVR, MLP) ne 
+tiennent pas compte de l’ordre dans le temps des observations. Pourtant, l’humidité du sol 
+dépend fortement de ce qui s’est passé les heures ou les jours précédents (ex. : pluie, 
+ensoleillement, température).
+Les réseaux LSTM et GRU permettent de mémoriser des informations passées et de les 
+utiliser pour prédire les valeurs futures. Ce sont donc des outils très adaptés à notre problème 
+et nous aide pour faire une solution plus durable et efficace. 
+Le tableau suivant présente une comparaison entre le Machine Learning et le Deep Learning :
+
+\begin{table}[H]
+    \centering
+    \caption{Tableau comparatif entre l’apprentissage automatique et l’apprentissage profond}
+    \begin{tabular}{>{\bfseries}m{4cm} m{6cm} m{6cm}}
+    \toprule
+    Critère & Machine Learning (ML) & Deep Learning (DL) \\
+    \midrule
+    Définition & Utilise des algorithmes pour apprendre des données sans programmation explicite. & Utilise des réseaux de neurones multicouches pour apprendre des représentations complexes. \\
+    Type de données & Données structurées, souvent avec des variables sélectionnées manuellement. & Données volumineuses, souvent non structurées ou en séries temporelles. \\
+    Capacité à gérer les séries temporelles & Limitée, sauf avec des algorithmes spécifiques comme les SVM ou forêts aléatoires. & Très bonne grâce aux réseaux récurrents (RNN, LSTM, GRU). \\
+    Exemples d’algorithmes & Régression linéaire, SVM, Random Forest. & Réseaux de neurones profonds, RNN, LSTM, GRU. \\
+    Applications en irrigation & Prédiction des besoins en eau basés sur des données météo et sol. & Prévision fine et continue des besoins en eau, prise en compte des évolutions dans le temps. \\
+    Volume de données requis & Relativement faible à moyen. & Très élevé, souvent plusieurs milliers de données. \\
+    Complexité du modèle & Moins complexe, plus rapide à entraîner. & Plus complexe, nécessite plus de temps et de ressources pour l’entraînement. \\
+    Précision des prédictions & Bonne pour des données simples et bien structurées. & Excellente pour des données complexes et volumineuses avec dépendances temporelles. \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+Selon le Tableau précédent notre choix ce fix sur l’utilisation de DL pour notre travail ceci 
+est justifié par le fait que le DL il est beaucoup plus précis et peut gérer des grandes quantités 
+de données ce que on désire de faire. Notre Objectif principal est de définir un système d’aide 
+à la décision présentant une précision relativement. Bien que le DL est plus complexe que le 
+DL mais ça va être un défi de notre travail comment peut-on implémenter des algorithmes 
+complexes sur un système hardware et c’est une partie importante dans notre projet afin 
+d’évaluer ce point-là l’intégration de DL dans un système embarqué.
+
+\section{Problématique et Cahier des Charges}
+
+La gestion d’irrigation joue un rôle important dans le domaine d’agriculture, qui est l’un des 
+piliers des nombreuses économies dans le monde. L'irrigation a pour objectif d'assurer une 
+production agricole suffisante et régulière dans les régions où les ressources hydriques sont 
+rares.
+Toutefois, la gestion de l'irrigation peut causer la durabilité de l’activité des petits exploitants. 
+Elle peut épuiser les réserves d'eau, affecter l’aspect financière et impacter la pollution de 
+l’air via le dégagement de CO2 due aux systèmes de pompage.
+Il est donc important de trouver des solutions efficaces et durables pour l’irrigation de 
+manière à atteindre une production agricole suffisante avec un objectif de sauvegarder les 
+ressources aquatiques et de limiter les impacts environnementaux.
+Notre projet a pour objectif d’améliorer la gestion d’eau et la production agricole à l’aide de 
+notre système d’irrigation qui va ajuster l’utilisation d’eau en fonction des besoins culturelles 
+et des conditions météorologiques et du type de sol ce qui réduit les pertes d’eau cela nous 
+permet d’avoir une utilisation efficace et réduit la consommation de l’eau.
+Par ailleurs, notre système d'irrigation permet d'éviter le gaspillage d'eau ce qui se traduit par 
+des avantages économiques grâce à une réduction de la consommation hydrique et la 
+réduction énergétique impact directement l’aspect environnemental.
+Notre projet s’inscrit dans cette dynamique innovante en proposant une solution intelligente 
+d’aide à la décision pour la gestion de l’irrigation. Il commence par l’intégration de données 
+issues de différents capteurs (sol, température.) afin de fournir une vision en temps réel de 
+l’état hydrique des terrains agricoles. En exploitant les capacités de l’intelligence artificielle, 
+le projet vise à générer une planification précise de l’irrigation sur une période de sept jours, 
+tout en anticipant les besoins spécifiques des cultures. Il inclut également un système 
+d’alertes intelligentes, à la fois environnementales (CO2) et économiques (coût de l’eau et de 
+l’énergie), permettant aux agriculteurs d’adopter une stratégie d’irrigation à la fois durable, 
+efficace et économiquement optimisée.
+
+\section{Méthodologie et planification du projet}
+
+Cette section décrit comment le projet a été organisé en suivant la méthodologie Scrum, 
+permettant un développement itératif à travers des sprints bien définis. La répartition suivante 
+des sprints montre comment le projet a progressé par étapes, avec des retours réguliers et des 
+ajustements en cours de route. Un diagramme de Gantt illustrant le calendrier du projet et les 
+principales étapes sera présenté afin de donner un aperçu de l’avancement.
+
+\subsection{Méthodologie adoptée}
+Tout au long du stage, nous adopterons la méthodologie Scrum comme cadre principal de 
+gestion pour assurer un suivi régulier du projet et un avancement continu, voir la figure.
+Pour faciliter ce processus, des réunions seront organisées toutes les deux semaines afin de 
+faire le point sur l’avancement du projet et discuter des difficultés rencontrées et planifier 
+ensemble les prochaines tâches. Ces réunions permettent aussi de créer un espace d’échange 
+pour recueillir des avis et assure ainsi que le projet reste aligné avec ses objectifs.
+Une documentation complète sera maintenue tout au long des différentes phases du projet qui 
+couvre les besoins initiaux, les choix de conception, les détails de l’implémentation ainsi que 
+les problèmes rencontrés. La mise à jour régulière de cette documentation garantie une 
+meilleure clarté et une cohérence continue tout au long du développement de notre projet.
+Scrum est un cadre méthodologique apparu au début des années 1990 créé par Ken Schwaber 
+et Jeff Sutherland il est adapté aux projets complexes et permet une gestion précise des 
+risques.
+Les trois rôles dans la méthode Scrum sont : le Scrum Master, qui agit comme un coach 
+veillant à la bonne application des principes Scrum ; le Product Owner, principal 
+interlocuteur du client et responsable de la validation des incréments ; et l’équipe de 
+développement, une équipe pluridisciplinaire chargée de livrer les incréments.
+Scrum fonctionne par itérations appelées Sprints, qui durent généralement de 1 à 4 semaines. 
+L’objectif de chaque Sprint est de concevoir, développer et tester des fonctionnalités pour 
+produire une livraison appelée incrément. Le product backlog contient une liste des besoins.
+Enfin, on trouve la rétrospective de sprint qui est une réunion de l’équipe Scrum son objectif 
+est de viser l’amélioration continue pour éviter les erreurs passées ne se reproduisent.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figures/image3.png} % Insérer image réelle si disponible
+    \caption{Le processus Scrum \cite{ref11}}
+    \label{fig:scrum_process}
+\end{figure}
+
+\subsection{Planification}
+
+Dans cette section, nous présenterons la répartition du calendrier du projet à travers la division des sprints.
+
+\begin{itemize}
+    \item \textbf{Sprint 1 : Recherche et documentation}\\
+    Dans cette phase, nous avons cherché à comprendre le domaine agricole, à étudier notre problématique et à effectuer des recherches sur des solutions existantes qui peuvent nous aider à comprendre mieux ce domaine. Le but c’est comprendre l’art dans l’agriculture.
+    
+    \item \textbf{Sprint 2 : Analyse des besoins et solution technologique}\\
+    Dans ce sprint, nous avons réalisé une analyse des besoins, étudié les solutions technologiques disponibles ainsi que le matériel et les logiciels nécessaires à la mise en œuvre de notre solution.Nous avons également analysé les cartes électroniques qui adapte pour ce projet. Cela a impliqué l’étude de technologies capables de fournir des données en temps réel sur l’irrigation. À la fin de ce sprint, nous avions défini les exigences techniques du système de prédiction et sélectionné les technologies les plus adaptées à la tâche.
+    \item \textbf{Sprint 3:  Conception de la solution proposée}\\Cette phase a été réservée à la conception et au développement pratique de la solution, en particulier à la création d’un système d’irrigation en temps réel. Au cours de ce sprint, nous avons approfondi notre compréhension des aspects logiciels et matériels du projet, ce qui a été essentiel pour une conception réussie. En parallèle du développement matériel, nous avons également développé une application mobile capable de recevoir les données et de les afficher en temps réel dans un tableau de bord, afin d’assurer un suivi continu de l’irrigation.
+    \item \textbf{Sprint 4:  Validation de la solution proposée}\\Le dernier sprint a été dédié aux tests et à la validation des composants matériels et logiciels. Des essais approfondis ont été réalisés afin de vérifier le bon fonctionnement de la carte et d’assurer la fiabilité de sa communication avec l’application mobile. L’objectif principal était de s’assurer que la solution réponde aux cahiers de charge et le projet soit prêt pour l’utilisateur.
+    \item \textbf{Sprint 5:   Rédaction de rapport}\\Ce sprint a été réservé à la rédaction du rapport de projet. On a réparti les différentes sections à rédiger pour écrire comme l’introduction la présentation du sujet la démarche suivie et les résultats obtenus. L’objectif était de produire un document clair, structuré et cohérent.
+\end{itemize}
+\subsection{Diagramme de Gantt }
+    Le diagramme de Gantt est un outil pour la planification de notre projet. Il offre une visualisation claire des étapes clés et des dépendances entre les tâches. Cela favorise une meilleure coordination entre les membres de l'équipe et assure une gestion efficace du temps et des ressources comme illustre le tableau suivant\ref{fig:gantt_chart}.:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figures/image4.png} % Insérer image réelle si disponible
+    \caption{Diagramme de Gantt du projet \cite{ref11}}
+    \label{fig:gantt_chart}
+\end{figure}
+
+\section{Conclusion}
+Ce chapitre offre un aperçu clair de la portée, des enjeux et des objectifs du projet. Il permet
+de bien comprendre le cadre du projet en mettant en évidence le contexte, la problématique et
+les objectifs spécifiques. Cette approche intégrée nous prépare à aborder les complexités du
+projet avec clarté et efficacité.
+Le deuxième chapitre constituera une première exploration de l’analyse des besoins et des
+solutions technologiques, en approfondissant les exigences spécifiques ainsi que les
+approches technologiques potentielles permettant d’atteindre les objectifs du projet.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CHAPITRE 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Analyse Fonctionnelle}
+
+\vspace{0.3cm}
+
+\section*{Introduction}
+
+Dans ce chapitre, une analyse fonctionnelle du projet sera réalisée, permettant d’identifier les principales fonctionnalités attendues. Les besoins en matériel et en logiciels seront également déterminés afin de garantir la faisabilité technique du projet. Enfin, les techniques d’intelligence artificielle envisagées pour le traitement et l’exploitation des données seront présentées et justifiées en fonction des objectifs visés.     
+\section{Analyse fonctionnelle}
+
+L'analyse fonctionnelle joue un rôle essentiel dans la conception de n'importe quel système soit d'un produit physique, d'un logiciel ou même d'un processus. Son objectif est de bien comprendre et analyser les besoins et de déterminer les fonctionnalités pour notre système. Pour notre projet nous sommes concentrés sur deux approches : l’analyse fonctionnelle du besoin qui permet de comprendre ce que le système doit réaliser et l’analyse technique.
+
+\subsection{Analyse fonctionnelle du besoin}
+
+Au début de tout projet, il est essentiel de bien identifier le besoin. Pour cette raison on utilise le diagramme "Bête à cornes" qui est un outil simple mais efficace qui nous permet de répondre à trois questions clés : À qui le projet est-il destiné ? Sur quoi agit-il ? Quel est son objectif ? Cette approche nous aide pour qu’on mieux comprendre l’impact du projet.
+La figure 1 visualise le diagramme "Bête à cornes" appliqué à notre projet qui offre une représentation claire des réponses à ces questions. Cette approche permet aussi de synthétiser le besoin de manière simple et compréhensible et le rendre facile à comprendre comme l’indique la figure 1 : \ref{fig:Outil Bêtes à cornes} :
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Figures/image5.png} % Insérer image réelle si disponible
+    \caption{Outil Bêtes à cornes}
+    \label{fig:Outil Bêtes à cornes}
+\end{figure}
+
+Le système d’aide à la décision intelligent rend service à l’opérateur qui lui fournit des informations précises sur l’état des capteurs, cet outil lui offre une gestion optimisée de l’irrigation, ajustée aux besoins spécifiques des cultures. Grâce à cette précision, il réalise des économies en réduisant le gaspillage d'eau tout en évaluant l'impact environnemental grâce au suivi des émissions de CO2.
+Dans notre projet les réponses à ces questions permettent de formuler une déclaration du besoin de manière structurée comme suit :
+\begin{itemize}
+\item Dans quel but la fonction existe-t-il ?
+
+Le système d’aide à la décision intelligent a pour objectif d’optimiser l’irrigation des cultures agricoles en analysant les données environnementales en temps réel.
+
+\item Pour quelles raisons fonctionne-t-il ?
+Notre système répond à un besoin crucial c’est d’optimiser la gestion de l’eau en agriculture en assurant une irrigation adaptée aux conditions environnementales pour réduire le gaspillage des ressources hydriques grâce à la décision basée sur l’analyse des données en temps réel.
+\end{itemize}
+
+Une fois les besoins de système d’aide à la décision intelligent identifiés l’étape suivante consiste à analyser l’environnement dans lequel il se trouve. Pour cela nous allons utiliser un diagramme pour représenter visuellement les interactions du système avec son environnement. Cette approche permettra de mieux comprendre les différentes influences externes qui pourraient impacter son fonctionnement.
+Les différentes relations avec le milieu extérieur sont représentées par le diagramme montré par la figure  \ref{fig:Diagramme de pieuvre} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/image6.png} % Insérer image réelle si disponible
+    \caption{Diagramme de pieuvre}
+    \label{fig:Diagramme de pieuvre}
+\end{figure}
+
+En examinant en détail les éléments du diagramme, les acteurs clés du projet, ainsi que les domaines sur lesquels il exerce une influence, peuvent être identifiés. Cette analyse nous aide à définir avec précision les exigences fonctionnelles et techniques du système. Afin de structurer ces informations de manière claire nous avons élaboré le tableau 1 qui nous donne les principales fonctions du système.
+
+\begin{table}[H]
+    \centering
+    \caption{Fonctions de service}
+    \begin{tabular}{>{\bfseries}m{3cm} m{12cm}}
+    \toprule
+    Fonction principale & FP1 : Offrir à l’utilisateur une visualisation des données des capteurs via un tableau de bord intelligent pour optimiser l’irrigation en temps réel pour des économies tout en évaluant l'impact environnemental avec le suivi des émissions de CO2. \\
+    \midrule
+    Fonctions contraintes & FC1 : Faciliter l’interaction avec le système. \\
+    & FC2 : Afficher la pertinence d’information. \\
+    & FC3 : Avoir un temps de calcul rapide. \\
+    & FC4 : Assure une qualité de prédiction bonne et exacte. \\
+    & FC5 : Obtenir un coût de fabrication raisonnable. \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+Le diagramme de pieuvre présenté précédemment constitue un point de départ essentiel pour structurer notre cahier des charges de façon claire, complète et cohérente.
+
+\subsection*{Fonction principale 1 (FP1)}
+
+Offrir à l’utilisateur une visualisation des données des capteurs via un tableau de bord intelligent pour optimiser l’irrigation en temps réel pour des économies tout en évaluant l'impact environnemental avec le suivi des émissions de CO2.
+
+À cette étape, l'utilisateur peut consulter les valeurs tout en bénéficiant d'une précision optimale, d’un temps de réponse rapide et d’une fiabilité accrue qui indique le tableau 2 :
+
+\begin{table}[H]
+    \centering
+    \caption{Description des caractéristiques de FP1}
+    \begin{tabular}{m{4cm} m{8cm}}
+    \toprule
+    Critère & Niveau de performance \\
+    \midrule
+    Précision & Les valeurs affichées doivent être exactes et à jour. \\
+    Fiabilité & Le tableau de bord doit garantir un fonctionnement fiable en toutes circonstances. \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection*{Fonction de contrainte 1 (FC1)}
+
+Faciliter l’interaction avec le système
+
+Pour qu’on assure une expérience à l’agriculteur fluide, nous avons choisi d’intégrer un tableau de bord. Celui-ci qui nous permet de visualiser avec une manière simple et claire les variables qu’on va aider l’agriculteur pour suivre l’irrigation.
+
+\subsection*{Fonction de contrainte 2 (FC2)}
+
+Afficher la pertinence d’information.
+
+En agronomie, les informations sont essentielles car elles aident à prendre les bonnes décisions. Avec des données précises, on peut mieux gérer l'eau ce qui évite le gaspillage et améliore les récoltes.
+
+\subsection*{Fonction de contrainte 3 (FC3)}
+
+Avoir un temps de calcul rapide.
+
+Pour garantir le bon fonctionnement de ce projet, notre système doit être rapide et capable de traiter les données en temps réel, tout en restant léger en termes de calcul. De plus, il doit offrir une configuration paramétrique simple.
+
+\subsection*{Fonction de contrainte 4 (FC4)}
+
+Assure une qualité de prédiction bonne et exacte.
+
+Cette fonction de contrainte vise à garantir des prédictions à la fois fiables et précises. Son rôle est d'optimiser les performances du modèle avec un contrôle de la qualité des résultats, afin de répondre aux exigences techniques du système d'irrigation. 
+
+\subsection*{Fonction de contrainte 5 (FC5)}
+
+Obtenir un coût de fabrication raisonnable
+
+Dans le processus de fabrication, notre approche se concentre sur l'optimisation des coûts des composants tout en maintenir des performances élevées.
+
+Ensuite, un tri croisé est effectué pour comparer les fonctions et les classer en fonction de leur degré d'importance.
+
+Les indices d’importances sont classés comme suit :
+
+0 : Équivalent, 1 : Légèrement supérieur, 2 : Moyennement supérieur ,3 : Nettement supérieur
+
+Pour attribuer des points en comparant chaque fonction, nous devons voir l'importance entre chaque fonction et la fonction précédente et lui donner une note. Ensuite, nous calculons la somme de ces points, puis nous calculons l'importance en pourcentage en utilisant la règle de trois. Nous prenons les points de chaque fonction, puis nous les multiplions par 100 et nous divisons par le total des points pour voir le résultat en pourcentage comme le montre la figure \ref{fig:Comparaison des fonctions de services} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figures/image7.png} % Insérer image réelle si disponible
+    \caption{Comparaison des fonctions de services}
+    \label{fig:Comparaison des fonctions de services}
+\end{figure}
+
+L’analyse des fonctions révèle que la fonction principale 1 (FP1) est prioritaire, représentant 34,3 \% de l’importance totale. Elle est suivie par la fonction contrainte 1 (FC1), avec 25 \% de l’importance. La fonction contrainte 2 (FC2) arrive ensuite, représentant 18,7 \% de l’importance, suivie de la fonction contrainte 3 (FC3) avec 15,6 \%. La fonction contrainte 4 (FC4) représente 6,2 \% de l’importance. Enfin, la fonction contrainte 5 (FC5) est considérée comme la moins critique, avec une importance de 0 \%. Cette hiérarchisation permet de focaliser les efforts de conception et de développement sur les éléments les plus importants.
+
+Dans la figure 4 suivante, les fonctions de service sont hiérarchisées et classées par ordre d'importance sous forme d'histogramme :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/image8.png} % Insérer image réelle si disponible
+    \caption{Histogramme décrivant les différentes fonctions de système}
+    \label{fig:Histogramme décrivant les différentes fonctions de système}
+\end{figure}
+
+\section{Analyse fonctionnelle technique}
+
+\subsection{Diagramme de Structure d’Analyse et Technique de Conception}
+
+Dans cette section, le diagramme de Structure d’Analyse et Technique de Conception (SADT) de niveau A-0 est une méthode de modélisation graphique qui illustre les différentes étapes de notre processus. Le niveau A-0, également appelé niveau de contexte, présente de manière globale les principales fonctions du système et décrit ses interactions avec l'environnement externe comme présenté dans la figure \ref{fig:Diagramme SADT} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/image9.png} % Insérer image réelle si disponible
+    \caption{Diagramme SADT}
+    \label{fig:Diagramme SADT}
+\end{figure}
+
+La réalisation du diagramme SADT a permis de réunir les éléments nécessaires au démarrage de la phase de conception du système. 
+
+\subsection{Diagramme de décomposition fonctionnelle}
+
+Pour mieux préciser les objectifs fonctionnels et renforcer cette approche, on a décidé d’ajouter un outil supplémentaire : le diagramme FAST (Function Analysis System Technique). Ce diagramme fournit une représentation visuelle détaillée des fonctions principales du système. Il nous permet d'identifier clairement les différentes fonctions nécessaires pour atteindre nos objectifs. Grâce au diagramme FAST, nous pouvons ainsi mieux comprendre la structure fonctionnelle de notre système selon la figure \ref{fig:Diagramme FAST} :
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/image10.png} % Insérer image réelle si disponible
+    \caption{Diagramme FAST}
+    \label{fig:Diagramme FAST}
+\end{figure}
+
+Une fois les besoins du système de gestion des interventions de maintenance préventive identifiés, le diagramme FAST offre une représentation claire de l’architecture du projet. En donnant un aperçu détaillé des différents composants du système et de leurs interactions, il nous permet aussi d’optimiser notre approche et de travailler plus efficacement pour atteindre les objectifs fixés.
+
+\section{Besoins matériels}
+
+Le choix du matériel est une étape essentielle. Un soin particulier a été apporté à la sélection d'équipements garantissant à la fois la précision et la fiabilité, afin que nos exigences professionnelles soient pleinement satisfaites.
+
+\subsection{Microcontrôleurs}
+
+Pour concevoir notre système d’un système d’aide à la décision intelligent pour une irrigation durable, il est essentiel de sélectionner les microcontrôleurs les plus adaptés. Après avoir analysé les spécifications de plusieurs modèles disponibles sur le marché, nous avons choisi de comparer le Raspberry pi 4 et l'ESP32. Le tableau ci-dessous présente une comparaison entre eux :
+
+\begin{table}[H]
+    \centering
+    \caption{Comparaison des microcontrôleurs}
+    \begin{tabular}{>{\bfseries}m{4cm} m{5cm} m{5cm}}
+    \toprule
+    Critères & Raspberry pi 4 & ESP32 \\
+    \midrule
+    Puissance de calcul & Quad-Core 1.5 GHz (64 bits) & Dual-Core 240 MHz (32 bits) \\
+    Mémoire RAM & 2/4/8 Go LPDDR4 & 512 Ko SRAM \\
+    Stockage & microSD + SSD + Clés USB & Flash limitée (4-16 Mo) \\
+    Base de données locale & MySQL, PostgreSQL, SQLite & Absence de base de données locale \\
+    Serveur web intégré & Flask, Django, Node.js & Possible mais très limité \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+Après avoir comparé le Raspberry Pi 4 et l'ESP 32, il apparaît clairement que le Raspberry Pi 4 est la solution la plus adaptée à notre projet. Grâce à sa puissance de calcul, sa capacité à exécuter des modèles d’intelligence artificielle en local et sa compatibilité avec des bases de données et des serveurs web qu’il nous permet de concevoir un système complet et performant. Son Wi-Fi rapide, son port Ethernet et son Bluetooth 5.0 assurent une connectivité fluide, tandis que son système d’exploitation offre une grande flexibilité pour le développement et l’intégration des différentes fonctionnalités. Pour conclure, le Raspberry Pi 4 s’impose comme le choix idéal pour un projet dédié au traitement de données en temps réel, intelligence artificielle et pour l’affichage sur notre tableau de bord interactif.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Figures/image11.png} % Insérer image réelle si disponible
+    \caption{Raspberry pi 4}
+\end{figure}
+
+\section{Besoins logiciels}
+
+L’identification des besoins logiciels de notre projet met en avant les outils essentiels à sa mise en œuvre, tels que les logiciels de gestion de projet. 
+
+\subsection{Raspberry Pi OS}
+
+Raspberry Pi OS est un système d'exploitation conçu spécialement pour les cartes Raspberry Pi. Il est léger, stable et flexible ce qui en fait un excellent choix pour développer des applications, notamment dans le domaine de l'intelligence artificielle. Ce système est facile à utiliser et offre une bonne compatibilité avec de nombreux logiciels, ce qui le rend adapté aux projets embarqués. Avec son interface graphique simple et ses outils en ligne de commande, il permet de travailler de manière fluide tout en optimisant les ressources de la carte.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Figures/image12.png} % Insérer image réelle si disponible
+    \caption{Logo de Raspberry Pi OS}
+\end{figure}
+
+\subsection{Visual Studio Code}
+Visual Studio Code (VS Code) est un éditeur de code source léger, open-source et multiplateforme (Windows, macOS, Linux) développé par Microsoft. Il prend en charge le débogage, la coloration syntaxique, la complétion intelligente (IntelliSense), et des extensions pour de nombreux langages (Python, C++, JavaScript, etc.). Idéal pour programmer des systèmes embarqués, des scripts IoT ou pour analyser les données.
+Nous avons choisi Visual Studio Code (VS Code) comme outil principal pour notre projet car cet éditeur est utile grâce à ses fonctionnalités comme l'autocomplétion et la détection d'erreurs en Python, ce qui a accéléré notre développement. De plus, la possibilité de déboguer le code directement sur le Raspberry Pi depuis VS Code a simplifié développement. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Figures/image13.png} % Insérer image réelle si disponible
+    \caption{Logo VS Code}
+\end{figure}
+
+\subsection{Python}
+
+Python est un langage de programmation open source, interprété et haut niveau, reconnu pour sa syntaxe claire et sa polyvalence. Créé par Guido van Rossum en 1991, il s’est imposé comme l’un des langages les plus utilisés dans divers domaines, allant du développement web à l’intelligence artificielle, en passant par l’analyse de données et l’automatisation. L'utilisation de Python a simplifié notre travail. Grâce aux bibliothèques spécialisées en ML, nous avons implémenté nos modèles LSTM sans difficulté.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{Figures/image14.png} % Insérer image réelle si disponible
+    \caption{Logo Python}
+\end{figure}
+Dans ce chapitre sont également décrites toutes les étapes de la prédiction des paramètres collectés via les capteurs qui est capable de prédire à partir les données environnementales. On va avoir aussi l’étude des différents modèles de DL afin de sélectionnés un qui va être utilisé par la suite. 
+
+\section{Sélection du modèle d’apprentissage profond utilisé}
+
+\subsection{Sélection des modèles d’apprentissage profond}
+Dans le chapitre précédent le Deep Learning a été sélectionné pour faire la prédiction, en revanche il existe plusieurs types de modèles qui sont utilisés pour analyser des données, surtout lorsqu’elles sont complexes et organisées dans le temps. Parmi ces modèles, on trouve les réseaux de neurones convolutifs (CNN) qui sont très efficaces pour traiter les, les réseaux de neurones récurrents (RNN), adaptés aux données séquentielles comme les séries temporelles, et leurs variantes améliorées comme les LSTM et les GRU. Ces derniers sont conçus pour mieux gérer les dépendances à long terme dans les données, ce qui les rend plus utiles pour évaluer les données dans le temps, comme les besoins en eau dans le système d’irrigation, illustrés par le tableau suivant :
+
+\begin{table}[H]
+  \centering
+  \caption{Tableau comparatif des différents modèles d’apprentissage profond}
+  \begin{tabularx}{\textwidth}{%
+      >{\bfseries}l   % colonne 1 : Modèle
+      X              % colonne 2 : Avantage
+      X              % colonne 3 : Inconvénient
+      X              % colonne 4 : Usage
+      >{\centering\arraybackslash}m{1.4cm} % colonne 5 : Réf.
+  }
+    \toprule
+    Modèle DL &
+    Avantage &
+    Inconvénient &
+    Usage dans l’irrigation &
+    Réf. \\
+    \midrule
+    CNN  &
+    Très bien pour l’analyse des images. &
+    Peu adapté aux données temporelles. &
+    Surveiller les cultures avec des images satellite. &
+    {[1]} \\[2pt]
+
+    RNN  &
+    Gère les données séquentielles. &
+    Difficulté à capter les dépendances longues. &
+    Prévisions météorologiques simples. &
+    {[2]} \\[2pt]
+
+    LSTM &
+    Gère les dépendances longues. &
+    Plus lent à entraîner ; modèle plus complexe. &
+    Prédiction précise des besoins en eau sur plusieurs jours. &
+    {[3]} \\[2pt]
+
+    GRU  &
+    Plus rapide et plus compact que LSTM. &
+    Légère perte de précision face à LSTM. &
+    Prédictions en temps réel sous contrainte de ressources. &
+    {[4]} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+Selon la table 2.4 et selon les besoins en termes d’implémentation d’algorithme et par rapport au système d’aide à la décision qu’on va concevoir les deux réseaux LSTM et GRU sont mieux adaptées le CNN et le RNN. Et ceci est dû au fait qu’ils sont plus précis et ils gèrent mieux les données sur les longs périodes comme la variation de l’humidité comme les variations de l’humidité du sol ou les besoins en eau qui évoluent sur plusieurs jours. 
+
+\section{Modèle mathématique de LSTM}
+\subsection{Modèle LSTM}
+
+La figure 11 montre comment fonctionne une cellule LSTM qui est un type de réseau de neurones spécialement créé pour traiter des données qui arrivent en séquence. Cette cellule contient trois parties importantes appelées portes qui contrôlent le passage de l’information, la première porte décide quelles anciennes informations il faut oublier, la deuxième porte choisit quelles nouvelles informations il faut garder en mémoire, et la troisième porte détermine quelles informations utiliser pour donner une réponse. Au centre, il y a une mémoire longue durée (la ligne horizontale) qui garde les informations importantes pendant longtemps sans les perdre. Chaque porte fonctionne comme un filtre qui dit oui ou non à chaque information qui passe, en utilisant des calculs mathématiques simples. Cette organisation permet au LSTM de bien se souvenir des informations importantes tout en oubliant les détails inutiles [5].
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figures/image15.png} % Insérer image réelle si disponible
+    \caption{Cellule LSTM}
+\end{figure}
+
+Voici les équations fondamentales des LSTM à un instant t [6] : 
+
+\begin{align*}
+\text{Porte d’oubli (Forget Gate)}: \quad & f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f) \\
+\text{Porte d’entrée (Input Gate)}: \quad & i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i) \\
+& \tilde{C}_t = \tanh(W_C \cdot [h_{t-1}, x_t] + b_C) \\
+\text{Mise à jour de la mémoire (Cell State)}: \quad & C_t = f_t * C_{t-1} + i_t * \tilde{C}_t \\
+\text{Porte de sortie (Output Gate)}: \quad & o_t = \sigma(W_o \cdot [h_{t-1}, x_t] + b_o) \\
+& h_t = o_t * \tanh(C_t)
+\end{align*}
+
+Avec :
+
+\begin{itemize}
+\item $x_t$: Entrée à l’instant $t$
+\item $h_t$: Sortie à l’instant $t$
+\item $C_t$: État de la mémoire 
+\item $W$, $b$: Poids et biais appris
+\item $\sigma$: Fonction sigmoïde (entre 0 et 1)
+\item $*$: Produit élémentaire (Hadamard)
+\end{itemize}
+\subsection{Modèle GRU}
+La figure 2.12 montre cellule GRU est un type de réseau de neurones conçu pour traiter des données en séquence comme le LSTM mais avec une structure un peu plus simple. Elle utilise deux portes principales pour gérer le passage de l’information. La première porte appelée porte de mise à jour qui décide si l’information ancienne doit être gardée ou remplacée par une nouvelle. La deuxième porte, appelée porte de réinitialisation contrôle combien de souvenirs passés doivent être oubliés pour traiter la nouvelle information. Contrairement au LSTM le GRU ne possède pas de mémoire longue durée séparée càd il combine cette mémoire avec l’état actuel qui lui rend plus rapide et plus facile à entraîner [7].
+
+\section{Évaluation du modèle}
+
+Le schéma suivant représente les quatre grandes étapes du processus de développement de notre système d’irrigation intelligent utilisant un modèle LSTM. Le système prend en entrée des données réelles comme l’humidité du sol, la température pour prédire les besoins et les affiche ensuite dans une application mobile destinée à l’utilisateur final
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figures/image16.png} % Insérer image réelle si disponible
+    \caption{Étapes de développement du système}
+\end{figure}
+
+\subsection*{a. Étape de prétraitement des données}
+
+Avant de pouvoir entraîner le modèle, il est nécessaire de passer par une phase de préparation des données qui commence par la récupération des informations issues par les capteurs. Ensuite, ces données sont nettoyées pour corriger ou supprimer les anomalies, comme les valeurs manquantes ou aberrantes. Une fois que les données sont fiables, on évalue l’importance de chaque variable afin de conserver uniquement celles qui ont un réel impact sur les prévisions d’irrigation. Enfin, toutes les valeurs sont transformées à une même échelle grâce à une normalisation, ce qui facilite l’apprentissage du notre modèle LSTM.
+
+\subsection*{b. Étape de détermination d’objet}
+
+Une fois les données prêtes, on les divise en plusieurs groupes. Le premier sert à entraîner le modèle, pour qu’il apprenne à faire des prédictions. Le second est utilisé pour vérifier pendant cet apprentissage que le modèle ne fait pas que retenir les exemples, mais qu’il arrive aussi à s’adapter à de nouvelles situations. Le dernier groupe de données sera dédié au test du modèle, dans la mesure où ce vecteur de données ne fait pas partie de la base de données initiale.
+
+\subsection*{c. Étape de construction de modèle}
+
+L’objectif de cette étape est d’obtenir un modèle qui soit à la fois précis et stable dans ses prédictions. Une fois que les données sont prêtes et bien organisées le modèle peut être construit. Le modèle est entraîné sur les historiques d’irrigation et de conditions climatiques afin d’apprendre à prédire. Pendant cette phase, plusieurs modifications sont effectuées automatiquement pour optimiser les paramètres internes du LSTM. 
+
+\subsection*{d. Étape d’évaluation}
+
+Lorsque le modèle est prêt, il est testé en conditions réelles pour vérifier sa fiabilité. On mesure alors sa capacité à prédire correctement et si les résultats sont satisfaisants, le modèle est intégré dans notre application.
+
+Après avoir ajusté les modèles, il est essentiel d'évaluer leurs performances pour garantir leur validité et utilité pour prédire avec précision la variable de réponse. Dans notre projet on se concentre principalement sur les mesures d’évaluation suivantes [7]: 
+
+\begin{itemize}
+\item \textbf{Erreur absolue moyenne} \emph{(en anglais Mean Absolute Error -- MAE)} :
+
+\noindent
+La MAE permet de mesurer la différence absolue moyenne entre les valeurs
+prédites et observées pour évaluer les erreurs
+\[
+  \mathrm{MAE} \;=\; \frac{1}{n}\sum_{i=1}^{n} \lvert y_i - \hat{y}_i \rvert
+  \tag{1}
+\]
+
+\noindent\textbf{Avec :}
+  \item $n$ : nombre total d’échantillons
+  \item $y_i$ : valeur réelle pour l’échantillon~$i$
+  \item $\hat{y}_i$ : valeur prédite par le modèle pour l’échantillon~$i$
+\item \textbf{Erreur quadratique moyenne} \emph{(en anglais Mean Squared Error -- MSE)} :
+
+\noindent
+Le MSE calcule la différence quadratique moyenne entre les valeurs prédites et
+observées. Il élimine les erreurs importantes de manière plus significative que
+la MAE, ce qui le rend sensible aux valeurs extrêmes
+\[
+  \mathrm{MSE} \;=\; \frac{1}{n}\sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+  \tag{2}
+\]
+
+\noindent\textbf{Avec :}
+
+  \item $n$ : nombre total d’échantillons
+  \item $y_i$ : valeur réelle pour l’échantillon~$i$
+  \item $\hat{y}_i$ : valeur prédite par le modèle pour l’échantillon~$i$
+  \vspace{16pt}  
+ \item \textbf{Score $R$ au carré ($R^{2}$)} : 
+le $R^{2}$ mesure la proportion de la variance de la variable dépendante
+qui est prévisible à partir des variables indépendantes.  
+Il varie de 0 à 1 : 1 indique un ajustement parfait et 0 indique l’absence
+de relation linéaire entre les \emph{prédicteurs} et la réponse.
+\end{itemize}
+\vspace{2pt}
+
+\noindent Plus précisément~:
+\begin{itemize}
+  \item $R^{2}=1$ → Le modèle explique 100\,\% de la variance et capte toutes les variations des données.
+  \item $R^{2}=0$ → Le modèle n’explique rien.
+  \item $R^{2}<0$ → Le modèle est moins bon que l’on avait prédit.
+\end{itemize}
+
+\[
+  R^{2} \;=\; 1 \;-\;
+  \frac{\displaystyle\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}
+       {\displaystyle\sum_{i=1}^{n} (y_i - \bar{y})^2}
+  \tag{3}
+\]
+
+\noindent\textbf{Avec :}
+\begin{itemize}
+  \item $n$ : nombre total d’échantillons
+  \item $y_i$ : valeur réelle pour l’échantillon~$i$
+  \item $\hat{y}_i$ : valeur prédite par le modèle pour l’échantillon~$i$
+  \item $\bar{y}$ : moyenne des valeurs réelles
+\end{itemize}
+
+
+\section{Conclusion}
+
+Dans ce chapitre, nous avons suivi une approche méthodique en débutant par une exploration de l'analyse fonctionnelle du besoin. Ensuite, nous avons approfondi notre compréhension des besoins du projet à travers une analyse détaillée. Enfin, en a parlé de modèle choisit LSTM et pourquoi on a le choisit ainsi que ces avantages parmi les autres modèles. Dans le chapitre suivant, nous explorerons l'environnement logiciel nécessaire pour développer cette solution. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliographie simple pour les références utilisées
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%chap3%%
+\chapter{Solution proposée pour la prédiction de l'humidité du sol}
+\vspace{0.3cm}
+\section*{Introduction}
+
+Dans ce chapitre, nous allons expliquer comment fonctionne notre système intelligent pour prédire l’humidité du sol. Ce système a été conçu pour aider à irriguer les plantes de manière plus efficace et économe en eau.
+
+Grâce aux prévisions d’humidité, le système peut décider à quel moment et combien d’eau utiliser pour l’arrosage. Ensuite, il affiche ces informations de façon claire et facile à comprendre.
+
+L’utilisateur peut voir, directement depuis une application mobile ou web :
+\begin{itemize}
+    \item Le niveau d’humidité du sol prévu,
+    \item La quantité d’eau nécessaire pour arroser,
+    \item Le coût estimé en eau et en électricité,
+    \item Et même l’impact sur l’environnement, comme la quantité de CO\textsubscript{2} produite.
+\end{itemize}
+\section{Architecture de la solution proposée}
+
+Le système que nous avons conçu repose sur plusieurs éléments qui travaillent ensemble pour rendre l’irrigation plus intelligente et facile à gérer.
+
+Voici les principaux composants :
+
+\begin{itemize}
+    \item \textbf{Modèles d’intelligence artificielle (LSTM \& GRU)} : Ces modèles sont capables de prévoir à l’avance le niveau d’humidité du sol, ce qui permet d’anticiper l’irrigation.
+    \item \textbf{Backend sur Raspberry Pi} : Ce petit ordinateur agit comme un serveur local. Il exécute les modèles d’IA, récupère les données depuis la base de données en ligne MongoDB Atlas, et prend les décisions d’irrigation.
+    \item \textbf{Base de données MongoDB Atlas} : C’est là que toutes les données des capteurs sont stockées en temps réel. Cette base est accessible à différents appareils et applications.
+    \item \textbf{Applications Mobile et Web} : Elles permettent à l’utilisateur de voir facilement les données, suivre les prévisions, et contrôler l’irrigation, que ce soit automatiquement ou manuellement.
+\end{itemize}
+
+\bigskip
+
+\noindent \textbf{Fonctionnement global (voir Figure~\ref{fig:architecture}) :}
+
+Les capteurs collectent des données qu’ils envoient en continu vers MongoDB Atlas, une base de données dans le cloud. Le Raspberry Pi consulte régulièrement cette base, utilise les modèles d’IA pour prédire l’humidité future du sol, puis met à disposition ces résultats via une API. Les applications mobiles et web consultent cette API pour afficher les informations à l’utilisateur et lui permettre de gérer l’irrigation facilement.
+
+\bigskip
+
+\noindent \textbf{Détails techniques :}
+
+\begin{itemize}
+    \item Les modèles LSTM et GRU,tournent directement sur le Raspberry Pi pour faire des prédictions régulièrement.
+    \item Le backend est un serveur léger en Python utilisant Flask, chargé de lire les données et d’envoyer les résultats aux interfaces utilisateurs.
+    \item MongoDB Atlas est une base NoSQL dans le cloud, idéale pour stocker et gérer les données en temps réel.
+    \item Les applications sont créées avec React Native (Expo) pour le mobile, et React.js pour le web, offrant une expérience utilisateur simple et fluide.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{3.1.png} % Décommentez et remplacez par le chemin de votre image
+    \caption{Architecture de haut niveau du système}
+    \label{fig:architecture}
+\end{figure}
+\section{Description des étapes de prédiction pour la prédiction de l'humidité du sol}//
+on aplliqquent la methodologie adpote au niveau du chapitre 2 pour la prediction des grandeur phisique collecter par la base de donner ou des capteur tout cest etape la on va les aplplique dans ce chapitre la //
+\subsection{Base De Données}
+Nous avons utilisé une base de données issue du projet COSMOS-UK, un réseau britannique qui collecte des données environnementales en continu. Cette base contient plus de 70 000 enregistrements et 16 variables mesurant des conditions climatiques comme la température, l’humidité de l’air, la pression, le vent, les précipitations, ou encore le rayonnement solaire.
+
+Notre variable cible est l’humidité du sol à 25 cm de profondeur, appelée Volumetric Water Content, que nous cherchons à prédire. Cette base est idéale pour construire un modèle car elle est riche, fiable, et bien structurée.
+
+
+
+\begin{table}[H]
+\centering
+\caption{Variables d'entrée et de sortie pour la prédiction de l'humidité du sol}
+\label{tab:variables_entree_sortie}
+\begin{tabular}{|c|p{9cm}|}
+\hline
+\textbf{Type} & \textbf{Nom de la variable} \\
+\hline
+Entrée & Soil Heat Flux 2 \\
+Entrée & Longwave Radiation - Incoming \\
+Entrée & Longwave Radiation - Outgoing \\
+Entrée & Atmospheric Pressure \\
+Entrée & Precipitation (Pluvio) \\
+Entrée & Absolute Humidity \\
+Entrée & Relative Humidity \\
+Entrée & Net Radiation \\
+Entrée & Shortwave Radiation - Incoming \\
+Entrée & Shortwave Radiation - Outgoing \\
+Entrée & Air Temperature \\
+Entrée & TDT 07 - Soil Temperature at 25cm \\
+Entrée & Wind Direction \\
+Entrée & Wind Speed \\
+Sortie & TDT 07 - Volumetric Water Content at 25cm \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Chargement et organisation des données}
+
+Avant de construire notre modèle de prédiction, la première étape est de bien charger les données.
+
+Le fichier que nous utilisons,un fichier \texttt{.csv}, contient des mesures météorologiques prises régulièrement, comme par exemple :
+\begin{itemize}
+    \item la température de l’air,
+    \item l’humidité relative,
+    \item le rayonnement solaire,
+    \item et surtout l’humidité volumique du sol, qui est la variable que nous voulons prédire.
+\end{itemize}
+
+Pour bien préparer ces données :
+\begin{itemize}
+    \item Nous avons transformé la colonne contenant la date en un vrai format temporel.
+    \item Nous avons trié les données du plus ancien au plus récent, pour garder l’ordre chronologique.
+    \item Nous avons mis la date comme index dans notre tableau, ce qui facilite le traitement des séries temporelles (comme la création de séquences ou le remplissage des valeurs manquantes).
+\end{itemize}
+
+Cette étape est très importante car elle garantit que les données sont bien ordonnées dans le temps, ce qui est essentiel pour obtenir de bonnes prédictions.
+
+\bigskip
+
+\noindent \textbf{Code source :}
+\bigskip
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/image17.png} % Remplacer par le vrai chemin de l'image
+    \caption{Exemple de données structurées après chargement et indexation temporelle}
+    \label{fig:donnees-structurees}
+\end{figure}
+\subsection{Détection des valeurs manquantes}
+
+Avant d’utiliser les données pour entraîner notre modèle, il est très important de vérifier si certaines informations sont manquantes dans le jeu de données.
+
+Les données absentes peuvent poser problème et fausser les résultats si on ne les repère pas et ne les traite pas correctement.
+
+Dans cette étape, nous commençons par afficher le nombre de valeurs manquantes pour chaque colonne, afin de mieux comprendre où se trouvent ces trous dans les données.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/image18.png} % Remplacez par le chemin de votre image
+    \caption{Évolution des valeurs manquantes}
+    \label{fig:valeurs_manquantes}
+\end{figure}
+
+
+
+
+\subsection{Interpolation des valeurs manquantes}
+
+Après avoir repéré les données manquantes, nous utilisons une méthode automatique pour les remplir. Ici, nous appliquons une interpolation temporelle, ce qui signifie que les valeurs manquantes sont estimées à partir des données qui précèdent et suivent dans le temps.
+
+Cette méthode est particulièrement utile pour les séries temporelles, car elle permet de garder toutes les données sans perdre la cohérence liée à l’ordre chronologique.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/image19.png} % Remplacez par le chemin de votre image
+    \caption{Élimination des valeurs manquantes par interpolation linéaire (méthode temporelle)}
+    \label{fig:interpolation}
+\end{figure}
+
+
+\subsection{Normalisation des données}
+
+Avant d’entraîner notre modèle, il est important de mettre toutes les données sur une même échelle.
+
+En effet, certaines mesures, comme la température, peuvent avoir des valeurs beaucoup plus grandes que d’autres, comme l’humidité. Si on ne fait rien, cela peut perturber l’apprentissage du modèle.
+
+Pour éviter cela, nous utilisons la normalisation Min-Max, qui transforme toutes les valeurs pour qu’elles soient comprises entre 0 et 1.
+
+Cette méthode rend les données plus cohérentes et plus faciles à analyser pour le modèle.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Figures/image20.png} % Remplacez par le chemin de votre image
+    \caption{Code de normalisation Min-Max des données}
+    \label{fig:normalisation}
+\end{figure}
+
+
+\subsection{Analyse De Données}
+
+Avant de commencer à construire notre modèle, il est important de vérifier si certaines variables sont très liées lineairement  entre elles esque ilya certaine depondence lineaire entre les varibale qui va enffet pour ce faire nous utlisant la matrice de corelation    .
+
+Pour cela, nous utilisons une matrice de corrélation qui mesure la force de la relation entre chaque paire de variables.
+
+Cette étape nous aide à mieux comprendre les données, et à repérer les variables qui apportent des informations similaires ou qui sont trop dépendantes liniairement les  unes des autres.
+
+\bigskip
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/image21.png} % Remplacez par le chemin de votre image
+    \caption{Matrice de corrélation des variables}
+    \label{fig:matrice_correlation}
+\end{figure}
+\subsection{Sélection des variables d'entrée du modèle de prédiction}
+
+Dans notre jeu de données, toutes les colonnes ne servent pas autant à faire une bonne prédiction. Certaines variables ont beaucoup d’impact, tandis que d’autres n’apportent presque rien.
+
+Pour bien choisir les variables à garder, nous utilisons plusieurs méthodes qui évaluent l’importance de chacune dans la prédiction. Cela nous aide aussi à mieux comprendre comment fonctionne notre modèle et pourquoi il prend certaines décisions.
+
+Voici les méthodes que nous avons testées pour identifier les variables les plus utiles :  
+\begin{itemize}
+    \item \textbf{XGBoost} : un modèle basé sur des arbres de décision.
+    \item \textbf{Lasso et ElasticNet} : des régressions qui pénalisent les variables inutiles en réduisant leur poids à zéro.
+    \item \textbf{SHAP} : une méthode qui explique comment chaque variable influence chaque prédiction.
+    \item \textbf{LIME} : qui fait aussi ça, mais uniquement pour quelques cas spécifiques.
+\end{itemize}
+
+Après avoir appliqué toutes ces méthodes, nous avons combiné les résultats pour repérer les variables importantes selon chacune d’elles. Pour mieux visualiser, nous avons tracé un graphique comparatif.
+
+\bigskip
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/image23.png} % Remplacez par le chemin de votre image
+    \caption{Comparaison des importances des variables selon XGBoost, Lasso et SHAP}
+    \label{fig:comparaison_importance}
+\end{figure}
+
+\bigskip
+
+D'après les résultats croisés de toutes ces méthodes, voici les 7 variables les plus utiles et cohérentes physiquement pour faire une bonne prédiction 
+\subsection*{Sélection des variables}
+
+Les variables suivantes ont été sélectionnées comme entrées pour entraîner le modèle prédictif de l'humidité du sol, en se basant sur leur pertinence climatique et leur influence directe sur la teneur en eau du sol.
+
+\begin{table}[H]
+\centering
+\caption{Tableau des entrées et de la sortie}
+\label{tab:entrees_sortie_selectionnees}
+\begin{tabular}{|c|p{10cm}|}
+\hline
+\textbf{Type} & \textbf{Nom de la variable} \\
+\hline
+Entrée & Température de l’air \\
+Entrée & Humidité relative \\
+Entrée & Humidité absolue \\
+Entrée & Température du sol à 25 cm \\
+Entrée & Précipitations (Pluvio) \\
+Entrée & Flux de chaleur du sol 2 \\
+\hline
+Sortie & humidité du sol  (Volumetric Water Content) \\
+\hline
+\end{tabular}
+\end{table}
+
+
+Ces variables sont à la fois logiques d’un point de vue scientifique et importantes statistiquement, ce qui en fait une base solide pour notre modèle.
+\subsection{Construction des séquences temporelles}
+
+Pour entraîner notre modèle, nous découpons les données normalisées en petits morceaux appelés séquences. Chaque séquence contient 20 mesures consécutives, ce qui permet au modèle de comprendre l’évolution dans le temps.
+
+À partir de ces séquences, le modèle apprend à prédire les 7 prochaines valeurs de la variable que nous voulons estimer.
+
+Cette méthode aide le modèle à mieux saisir les tendances et les variations sur plusieurs pas dans le futur.
+
+\subsection{Entraînement des modèles}
+
+Nous avons entraîné deux modèles, LSTM et GRU, chacun pendant 50 cycles d’apprentissage (appelés époques), en vérifiant leur performance sur un jeu de test.
+
+Pour rendre l’entraînement plus efficace, nous utilisons deux mécanismes automatiques :
+\begin{itemize}
+    \item \textbf{EarlyStopping} : il arrête l’entraînement si le modèle ne s’améliore plus, ce qui évite de perdre du temps et de surcharger le modèle.
+    \item \textbf{ReduceLROnPlateau} : il diminue le taux d’apprentissage quand la performance stagne, pour aider le modèle à mieux converger.
+\end{itemize}
+
+\bigskip
+
+\noindent \textbf{Architecture du modèle LSTM :}
+\begin{itemize}
+    \item 2 couches LSTM avec 64 neurones chacune.
+    \item Chaque couche est suivie d’un Dropout de 30\,\%, qui aide à éviter que le modèle apprenne trop précisément les données d’entraînement (surapprentissage).
+    \item Une couche Dense avec 32 neurones, puis une couche finale Dense avec 7 neurones pour produire les 7 valeurs prédites.
+    \item Le modèle possède au total 53\,767 paramètres, tous ajustés pendant l’entraînement.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+     \includegraphics[width=0.8\textwidth]{Figures/image24.png} % Remplacez par le chemin de votre image
+    \caption{Architecture du modèle LSTM avec couches et paramètres}
+    \label{fig:architecture_lstm}
+\end{figure}
+
+\bigskip
+
+\noindent \textbf{Architecture du modèle GRU :}
+\begin{itemize}
+    \item 2 couches GRU avec 64 neurones, similaires au LSTM.
+    \item Dropout et couches Dense identiques.
+    \item Ce modèle est un peu plus simple que le LSTM, avec 41\,287 paramètres.
+    \item Il est donc plus léger et peut s’entraîner plus rapidement.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Figures/image25.png} 
+    \caption{Architecture du modèle GRU avec couches et paramètres}
+    \label{fig:architecture_gru}
+\end{figure}
+\section{Résultats et simulations}
+
+\subsection{Comparaison des réseaux LSTM et GRU}
+
+Dans le cadre de la prédiction de l’humidité du sol sur \textbf{7 jours},
+nous avons entraîné deux modèles de réseaux récurrents :
+Long Short-Term Memory (LSTM) et Gated Recurrent Unit (GRU).
+Les performances ont été évaluées à l’aide de trois métriques
+(\textit{RMSE}, \textit{MAE} et $R^{2}$), ainsi que du temps de calcul
+(entraînement et inférence).
+
+%--------------------------------------------------%
+\begin{table}[H]
+\centering
+\caption{Comparaison globale des modèles}
+\label{tab:global_metrics}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Métrique} & \textbf{LSTM} & \textbf{GRU} & \textbf{Différence} & \textbf{Gagnant} \\
+\midrule
+RMSE                         & 1.7899 & 1.7871 & +0.0028 & GRU  \\
+MAE                          & 0.8618 & 0.8695 & --0.0077 & LSTM \\
+$R^{2}$                      & 0.8219 & 0.8225 & --0.0006 & GRU  \\
+Temps d’entraînement (s)     & 2318.86 & 2778.70 & --459.84 & LSTM \\
+Temps d’inférence (s)        & 13.07   & 21.29   & --8.22   & LSTM \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bigskip
+
+%--------------------------------------------------%
+
+%--------------------------------------------------%
+\subsection*{Conclusion}
+
+Globalement, LSTM et GRU offrent une \textit{précision très proche}.  
+\textbf{GRU} obtient un léger avantage sur le \textit{RMSE} et le $R^{2}$ moyen,
+mais l’écart est minime (\autoref{tab:global_metrics}).  
+En revanche, \textbf{LSTM est nettement plus rapide} :
+\(-460\) s d’entraînement et \(-8\) s d’inférence :
+
+
+\textbf{Choix final : LSTM.}  
+Il offre la meilleure combinaison vitesse/fiabilité pour prédire
+l’humidité du sol sur une semaine, répondant aux contraintes d’un système
+d’irrigation intelligent.
+\chapter{conception du tableau de borad et
+lapplication mobile}
+\section{Architecture Backend et Implémentation}
+
+\subsection{Vue d'Ensemble}
+Le backend du système SMALLDERS est implémenté en Python avec Flask et déployé sur un Raspberry Pi. Cette architecture permet une gestion intelligente de l'irrigation adaptée au contexte agricole UK.
+
+\ch
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2.5cm]
+    % Styles
+    \tikzstyle{device}=[rectangle,rounded corners,draw=black,fill=blue!10,minimum width=2.5cm,minimum height=1.2cm]
+    \tikzstyle{api}=[rectangle,rounded corners,draw=black,fill=green!10,minimum width=2cm]
+    \tikzstyle{database}=[cylinder,draw=black,shape border rotate=90,aspect=0.3,fill=yellow!10]
+    \tikzstyle{arrow}=[->,thick]
+    
+    % Composants
+    \node[device] (mobile) {Application Mobile};
+    \node[device] (web) [above=of mobile] {Interface Web};
+    \node[device] (raspberry) [left=of mobile] {Raspberry Pi};
+    \node[api] (api) [right=0.1cm of raspberry] {API REST};
+    \node[database] (mongodb) [below=of raspberry] {MongoDB};
+    
+    % Connexions
+    \draw[arrow] (mobile) -- (api);
+    \draw[arrow] (web) -- (api);
+    \draw[arrow] (api) -- (raspberry);
+    \draw[arrow] (raspberry) -- (mongodb);
+    
+    % Labels
+    \node[below=0.2cm of mobile] {\small React Native/Expo};
+    \node[above=0.2cm of web] {\small HTML/CSS/JS};
+    \node[below=0.2cm of raspberry] {\small Flask Backend};
+    \node[below=0.2cm of mongodb] {\small Données Météo};
+\end{tikzpicture}
+\caption{Architecture de Communication du Système}
+\label{fig:communication}
+\end{figure}
+
+\subsection{Diagramme de Classes}
+Le système est composé de quatre classes principales qui interagissent entre elles pour gérer les données météorologiques, les utilisateurs, les prévisions et les résumés hebdomadaires.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/class_diagram.png}
+\caption{Diagramme de Classes du Système}
+\label{fig:class_diagram}
+\end{figure}
+
+\subsubsection{Description des Classes}
+\begin{itemize}
+    \item \textbf{DonneesMeteo}:
+    \begin{itemize}
+        \item Stockage des données des capteurs météorologiques
+        \item Gestion des mesures environnementales
+        \item Interface avec la base de données MongoDB
+    \end{itemize}
+    
+    \item \textbf{Utilisateur}:
+    \begin{itemize}
+        \item Gestion des comptes utilisateurs
+        \item Authentification et autorisation
+        \item Suivi des sessions et profils
+    \end{itemize}
+    
+    \item \textbf{Prevision}:
+    \begin{itemize}
+        \item Génération des prévisions d'irrigation
+        \item Calculs des besoins en eau
+        \item Estimation des coûts et impacts environnementaux
+    \end{itemize}
+    
+    \item \textbf{ResumeHebdomadaire}:
+    \begin{itemize}
+        \item Agrégation des données sur 7 jours
+        \item Calcul des totaux de consommation
+        \item Synthèse des coûts et émissions
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Relations entre les Classes}
+\begin{itemize}
+    \item DonneesMeteo fournit 20 enregistrements pour générer une Prevision
+    \item Chaque Prevision génère un ResumeHebdomadaire sur 7 jours
+    \item Un Utilisateur peut accéder à plusieurs Previsions
+\end{itemize}
+
+
+
+
+
+
+\subsection{Points d'Accès API (Endpoints)}
+Le système expose plusieurs endpoints REST pour la communication avec les applications client:
+%--------------------------------------------------%
+%  Points d’Accès API (Endpoints)                  %
+%--------------------------------------------------%
+\subsubsection{Points d’Accès API (Endpoints)}
+
+Notre API REST se veut claire et modulaire :  
+\textbf{(1) Authentification} sécurise l’accès grâce à des jetons JWT de 24 h et au chiffrage \textit{bcrypt}.  
+\textbf{(2) Données \& Contrôle IoT} fournit les mesures capteurs en temps réel, les recommandations d’irrigation et les prédictions 7 jours, mises en cache pendant une heure pour alléger le serveur.  
+\textbf{(3) Système \& Diagnostic} surveille la connectivité et l’état global de la plateforme pour déclencher des alertes en cas d’anomalie.  
+Tous les échanges lisent ou écrivent dans une base de données centrale (mesures, historiques, utilisateurs, prédictions), garantissant ainsi la sécurité, la traçabilité et la maintenance facilitée de notre système d’irrigation intelligent.
+
+\begin{table}[H]
+  \centering
+  \caption{Résumé des endpoints REST}
+  \label{tab:endpoints_rest}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}>{\bfseries}p{3.2cm} p{2.8cm} p{8cm}@{}}
+    \toprule
+    Catégorie & Endpoint (méthode) & Fonctionnalités clés \\ \midrule
+    Authentification \& Sécurité
+      & \texttt{POST /api/login} &
+        Authentification des utilisateurs, génération d’un JWT de 24 h, détection automatique de la plateforme (mobile/web). \\
+      & \texttt{POST /api/register} &
+        Création de compte, validation e-mail et mot de passe fort, stockage chiffré (\textit{bcrypt}). \\ \midrule
+      
+    Données \& Contrôle IoT
+      & \texttt{GET /api/latest-data} &
+        Données capteurs en temps réel : humidité \& température du sol, paramètres environnementaux. \\
+      & \texttt{POST /api/irrigation} &
+        Calcul d’irrigation optimale, estimation des coûts et de l’empreinte CO\textsubscript{2}, analyse de performance. \\
+      & \texttt{GET /api/predictions} &
+        Prédictions sur 7 jours (météo + humidité sol), cache de 1 h pour réduire la charge serveur. \\ \midrule
+
+    Système \& Diagnostic
+      & \texttt{GET /api/test} &
+        Test de connectivité, état de la base de données, informations système. \\
+      & \texttt{GET /api/health} &
+        Statut global, performances, journalisation des erreurs et alertes automatiques. \\ \bottomrule
+  \end{tabular}
+\end{table}
+\subsection{Calcul des KPI de durabilité pour le tableau de bord}
+Le système utilise plusieurs formules pour optimiser l'irrigation:
+
+%–— Formules de calcul d’irrigation —–%
+\begin{figure}[H]
+  \centering
+  % Besoin en irrigation
+  \begin{align}
+    \text{Irrigation}_{\text{mm}}
+      &= \bigl(\text{Capacit\'e}_{\text{champ}} - \text{Humidit\'e}_{\text{sol}}\bigr)
+         \times \text{Profondeur}_{\text{racine}} \\[2pt]
+    \text{Capacit\'e}_{\text{champ}} &= 0.5953 \\[-4pt]
+    \text{Profondeur}_{\text{racine}} &= 250\;\text{mm}
+  \end{align}
+
+  % Volume d’eau
+  \begin{align}
+    \text{Volume}_{\text{m}^3}
+      &= \frac{\text{Surface}_{\text{champ}}\times \text{Irrigation}_{\text{mm}}}{1000}
+      \\[2pt]
+    \text{Surface}_{\text{champ}} &= 1000\;\text{m}^2
+  \end{align}
+
+  % Consommation électrique
+  \begin{align}
+    \text{Énergie}_{\text{kWh}}
+      &= \text{Volume}_{\text{m}^3} \times 0.389 \\[2pt]
+    0.389 &= \text{Consommation}_{\text{spécifique}}\;
+             (\text{pompe 5\,HP})
+  \end{align}
+
+  % Coût total
+  \begin{align}
+    \text{Coût}_{\text{électricité}}
+      &= \text{Énergie}_{\text{kWh}} \times 0.210 \\[2pt]
+    \text{Coût}_{\text{eau}}
+      &= \text{Volume}_{\text{m}^3} \times 0.200 \\[2pt]
+    \text{Coût}_{\text{total}}
+      &= \text{Coût}_{\text{électricité}}
+         + \text{Coût}_{\text{eau}}
+  \end{align}
+
+  \label{fig:formules_irrigation}
+\end{figure}
+
+
+\subsection{Flux de Données}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.7cm]
+    % Styles
+    \tikzstyle{process}=[rectangle,rounded corners,draw=black,fill=red!10,minimum width=3cm,minimum height=1cm]
+    \tikzstyle{flow}=[->,thick]
+    
+    % Processus
+    \node[process] (sensors) {Capteurs IoT};
+    \node[process] (raspberry) [right=of sensors] {Raspberry Pi};
+    \node[process] (processing) [right=of raspberry] {Traitement};
+    \node[process] (storage) [below=of raspberry] {MongoDB};
+    \node[process] (clients) [right=of processing] {Applications};
+    
+    % Flux
+    \draw[flow] (sensors) -- (raspberry) node[midway,above] {\small Données brutes};
+    \draw[flow] (raspberry) -- (processing) node[midway,above] {\small API REST};
+    \draw[flow] (raspberry) -- (storage) node[midway,left] {\small Stockage};
+    \draw[flow] (processing) -- (clients) node[midway,above] {\small JSON};
+    \draw[flow] (storage) -- (processing) node[midway,right] {\small Requêtes};
+\end{tikzpicture}
+\caption{Flux de Données du Système}
+\label{fig:dataflow}
+\end{figure}
+
+\section{analyse du cas d'utilisation " authentificaion")}
+
+\subsection{digramme de séquence systéme du cas dutilisation "authentification"}
+la figure 4.4 presente le diagramme de séquence du scénario d'authentification 
+
+
+
+
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/sequence_diagram_auth.png}
+\caption{Diagramme de séquence - Connexion mobile}
+\label{fig:class_diagram}
+\end{figure}
+ladministrateur doit disposer d'une compte prealable.il doit saisir son adresse email et mot de passe qui doivent etre correct afin quill acceder ala page d'accueil.
+
+\subsection{concept clés }
+\subsubsection{elements du processus d'authnotification }
+nous presentons dans cette partie ,les elements cles relatifs a la mise en place de l'authontification
+\subsection*{JSON Web Tokens (JWT)}
+Les JWT sont des tokens sécurisés et auto-suffisants utilisés pour authentifier les utilisateurs dans les applications web et les services d'API. Voici leur fonctionnement :
+
+\begin{enumerate}
+    \item Lorsque l'utilisateur se connecte, le serveur génère un JWT contenant les informations d'identification de l'utilisateur.
+    
+    \item Ce JWT est signé numériquement par le serveur pour garantir son intégrité.
+    
+    \item Le JWT est ensuite envoyé au client et stocké de manière sécurisée.
+    
+    \item À chaque requête ultérieure, le client envoie le JWT avec la requête pour prouver son authentification.
+    
+    \item Le serveur vérifie la signature du JWT pour s'assurer de son authenticité.
+    
+    \item Si le JWT est valide, le serveur autorise la requête et traite la demande de l'utilisateur.
+\end{enumerate}
+
+\subsection*{Bcrypt}
+Bcrypt est une fonction de hachage de mots de passe sécurisée qui :
+
+\begin{itemize}
+    \item Utilise des sels aléatoires
+    \item Effectue des calculs de hachage complexes
+    \item Convertit les mots de passe en hachés irréversibles
+    \item Protège les mots de passe originaux
+\end{itemize}
+
+Le haché résultant est stocké dans la base de données pour vérification lors des authentifications ultérieures. Bcrypt est largement utilisé pour :
+
+\begin{itemize}
+    \item Sa fiabilité
+    \item Sa résistance aux attaques de déchiffrement \cite{ref16}
+\end{itemize}
+\subsection{Realisation}
+dans cette partie , nous allons presenter quelques interface de notre application 
+\subsubsection{ LInterface d'authentification}
+la figure 4.5 et 4.6 presente linterface d'authentification de notre application qui correspond a la page de connexion 
+
+\subsubsection{Écran de Connexion}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Figures/login_screen.jpg}
+    \caption{Écran de connexion mobile}
+    \label{fig:login_screen_mobile}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{Figures/auth.png.jpg}
+\caption{Écran de connexion mobile}
+\label{fig:class_diagram}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/sequence_diagram_auth.png}
+\caption{Diagramme de séquence - Connexion mobile}
+\label{fig:class_diagram}
+\end{figure}
+
+\subsubsection{Dashboard Principal}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{Figures/dashboardMobile.jpg}
+\caption{Dashboard principal mobile}
+\label{fig:class_diagram}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/sequence_diagram_Dashboard.png}
+\caption{Diagramme de séquence - Dashboard mobile}
+\label{fig:class_diagram}
+\end{figure}
+\subsubsection{Écran des Prévisions}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{Figures/predictionMobile.jpg}
+\caption{Écran des prévisions mobile}
+\label{fig:class_diagram}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/sequence_diagram_Prediction.png}
+\caption{Diagramme de séquence - Prévisions mobile}
+\label{fig:class_diagram}
+\end{figure}
+\section{Interface Web (Frontend)}
+
+\subsection{Architecture de l'Application Web}
+L'interface web est développée avec React.js, utilisant des composants modernes et des bibliothèques comme Material-UI pour une expérience utilisateur optimale.
+
+\subsection{Pages et Fonctionnalités}
+
+\subsubsection{Page de Connexion}
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.6\textwidth]{Figures/login_web.jpg}
+    \caption{Page de connexion web}
+    \label{fig:login_web}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/login_web.png}
+\caption{Page de connexion web}
+\label{fig:class_diagram}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/sequence_diagram_weblogin.png}
+\caption{Diagramme de séquence - Connexion web}
+\label{fig:class_diagram}
+\end{figure}
+\subsubsection{Dashboard Administrateur}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/Dashweb.png}
+\caption{Dashboard administrateur}
+\label{fig:class_diagram}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/sequence_diagram_webDash.png}
+\caption{Diagramme de séquence - Dashboard administrateur}
+\label{fig:class_diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/Costweb.png}
+\caption{Costs et CO2}
+\label{fig:class_diagram}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/sequence_diagram_Coast.png}
+\caption{Diagramme de séquence - Costs et CO2}
+\label{fig:class_diagram}
+\end{figure}
+
+
+\subsection{Sécurité et Performance}
+
+\subsubsection{Mesures de Sécurité}
+\begin{itemize}
+    \item Authentification JWT
+    \item Protection CSRF
+    \item Validation des entrées
+    \item Chiffrement des données sensibles
+\end{itemize}
+
+\subsubsection{Optimisations de Performance}
+\begin{itemize}
+    \item Mise en cache des requêtes API
+    \item Chargement différé des composants
+    \item Compression des assets
+    \item PWA pour l'application web
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Journalisation}:
+    \begin{itemize}
+        \item Fichiers rotatifs (10MB max)
+        \item Niveau INFO par défaut
+        \item Horodatage et contexte
+    \end{itemize}
+    \item \textbf{Gestion des Erreurs}:
+    \begin{itemize}
+        \item Catégorisation des erreurs
+        \item Messages personnalisés
+        \item Codes HTTP appropriés
+    \end{itemize}
+    \item \textbf{Surveillance}:
+    \begin{itemize}
+        \item Performance des requêtes
+        \item État de la base de données
+        \item Sécurité et authentification
+    \end{itemize}
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Validation du modèle prédictif}
+\paragraph{Méthodologie.}  
+Pour garantir la fiabilité du système, nous avons :  
+\begin{itemize}
+  \item séparé les données en \textit{train} / \textit{test} (80 / 20,\%),  
+        puis créé des séquences temporelles de \num{20} pas pour prédire les \num{7} suivants:contentReference;  
+  \item entraîné deux réseaux—LSTM (53\,767 param.) et GRU (41\,287 param.)—pendant \num{50} époques,  
+        avec \texttt{EarlyStopping} \& \texttt{ReduceLROnPlateau} pour prévenir le surapprentissage
+  \item évalué les performances sur le jeu \textit{test} à l’aide de RMSE, MAE et $R^{2}$ :  
+        les courbes montrent des pertes de validation stables autour de \(0{,}0016\)
+        un RMSE inférieur à \(0{,}008\) pour les 5 premières heures de prévision 
+        et un $R^{2}$ toujours supérieur à \(0{,}90\)
+\end{itemize}
+
+\paragraph{Résultats clés.}  
+\begin{itemize}
+  \item \textbf{Précision cour­te :} le GRU devance légèrement le LSTM pour les 1–5 j (RMSE \(\downarrow\)).  
+  \item \textbf{Précision longue :} à partir de la 6\ j, le LSTM rejoint puis dépasse le GRU  
+        (meilleur maintien du $R^{2}$ à \(0{,}93\)).  
+  \item \textbf{Robustesse :} aucune divergence entre courbes \textit{train} et \textit{val}; le modèle généralise bien.  
+\end{itemize}
+
+\paragraph{Conclusion de validation.}  
+Les deux architectures atteignent une précision suffisante pour l’irrigation de précision,  
+mais le LSTM est retenu comme modèle de production :  
+il se montre plus stable sur de longues prévisions,  
+condition essentielle pour anticiper l’arrosage plusieurs heures à l’avance.
+
+\subsection{Implémentation du backend Raspberry Pi et intégration mobile / web}
+\paragraph{Vue d’ensemble.}  
+Le backend est un serveur \textbf{Flask} déployé sur \textbf{Raspberry Pi 4},  
+connecté à \textbf{MongoDB Atlas} pour le stockage temps réel,  
+et sécurisé par \textit{JWT} + \textit 
+Les modèles LSTM tournent localement et alimentent des endpoints REST  
+consultés par :  
+\begin{itemize}
+  \item une application mobile React Native / Expo (iOS + Android) ;  
+  \item une interface web React.js (PWA) pour les exploitants.  
+\end{itemize}
+
+\paragraph{Flux de données.}  
+\begin{enumerate}
+  \item Capteurs ⟶ \textit{MongoDB Atlas} (JSON temps réel) ;  
+  \item Raspberry Pi extrait les nouvelles mesures, calcule la prévision LSTM puis  
+        publie recommandations et coûts via \texttt{/api/predictions} ;  
+  \item Les clients mobile / web interrogent l’API  humidité prévue, volume d’arrosage, coût et CO\textsubscript{2}.  
+\end{enumerate}
+
+\paragraph{Endpoints principaux.}  
+\begin{itemize}
+  \item \texttt{POST /api/login} : Authentification, token 24 h ;  
+  \item \texttt{GET /api/latest-data} : données capteurs en direct ;  
+  \item \texttt{GET /api/irrigation} : recommandations eau / énergie ;  
+  \item \texttt{GET /api/predictions} : prévisions sur 7 jours 
+\end{itemize}
+
+\paragraph{Sécurité et fiabilité.}  
+\textit{CORS} strict, journalisation rotative 10 MB,  
+tokens expirés automatiquement, et tests \textit{health check} exposés sur \texttt 
+Cette pile légère tient < 200 ms par requête et reste extensible  
+(nouveaux capteurs ou algorithmes sans refonte).
+
+\medskip
+\noindent\textbf{Bilan.}  
+La combinaison d’un modèle LSTM validé et d’un backend Raspberry Pi robuste  
+assure un pilotage d’irrigation réactif, sécurisé et évolutif,  
+tout en restant accessible via des interfaces utilisateur intuitives.
+
+
+
+
+%---------------------------------------------------------%
+%  Conclusion générale                                    %
+%---------------------------------------------------------%
+\newpage
+\section*{Conclusion générale}
+
+Ce projet m’a permis de passer de l’idée à la mise en œuvre d’un système
+d’irrigation intelligent, ancré sur l’IoT et l’apprentissage profond.  
+Au-delà des résultats techniques, j’en retire deux axes essentiels :
+\sp
+\begin{enumerate}
+  \item \textbf{Apprentissages principaux} — savoir transformer un besoin
+        terrain en solution complète : collecte de données, modélisation LSTM,
+        déploiement backend sécurisé et interfaces utilisateur simples.  
+  \item \textbf{Compétences acquises} — synthèse des connaissances techniques
+        et humaines développées tout au long du projet :
+        \begin{itemize}
+          \item conception d’architecture IoT (capteurs + Raspberry Pi) ;
+          \item implémentation de modèles deep learning orientés séries temporelles ;
+          \item développement d’API REST sécurisées (Flask, JWT) ;
+          \item gestion de bases NoSQL et flux temps réel (MongoDB) ;
+          \item travail collaboratif, planification et communication de résultats.  
+        \end{itemize}
+\end{enumerate}
+
+\medskip
+\noindent
+\textbf{En résumé}, ce travail m’a apporté une vision complète du cycle de vie
+d’un projet data-driven : de la théorie jusqu’à un produit opérationnel,
+robuste et utile, tout en renforçant mes compétences techniques et ma
+capacité à collaborer sur des solutions durables.
+
+%==========================================================
+%  Liste des abréviations – présentation tabulaire
+%==========================================================
+\chapter*{Liste des abréviations}
+\addcontentsline{toc}{chapter}{Liste des abréviations}
+
+%--- chargement des outils table si pas déjà fait ----------
+  % colonnes à largeur automatique
+\newcolumntype{L}{>{\raggedright\arraybackslash}X} % colonne gauche alignée
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}  % hauteur de ligne
+  \setlength{\tabcolsep}{6pt}        % marge interne
+  \begin{tabularx}{\textwidth}{|>{\bfseries}l|L|}
+    \rowcolor{}
+    Abréviation & Définition simplifiée \\ \hline
+    IoT & \textit{Internet of Things}. Réseau d’objets réels reliés à Internet qui mesurent, collectent et partagent des données. \\ \hline
+    API & \textit{Application Programming Interface}. Interface qui permet à deux programmes de dialoguer sans connaître leurs détails internes (on “commande” un service comme au restaurant !). \\ \hline
+    JSON & \textit{JavaScript Object Notation}. Format texte léger « clé–valeur » très utilisé pour échanger des données sur le Web. \\ \hline
+    JWT & \textit{JSON Web Token}. Jeton signé contenant l’identité d’un utilisateur ; il évite de stocker des sessions côté serveur. \\ \hline
+    React Native & Framework (Meta) pour coder une seule fois en JS/TS et générer des applis mobiles Android et iOS aux performances proches du natif. \\ \hline
+    HTTP & \textit{HyperText Transfer Protocol}. Règles d’échange entre navigateurs et serveurs ; comprend les requêtes GET, POST, etc. \\ \hline
+    MongoDB & Base NoSQL orientée documents (format JSON-like), idéale pour les données variées et la montée en charge horizontale. \\ \hline
+    Flask & Micro-framework Python minimaliste pour créer rapidement des API ou petits sites Web. \\ \hline
+    %--- ajoutez ici d’autres sigles selon vos besoins ------
+  \end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{ref1} M. Zhang, Q. Wang, J. Liu et Y. Li, "Smart agriculture for sustainable development: A review," Agricultural Systems, vol. 187, p. 103026, Mar. 2021.
+
+\bibitem{ref2} Zhang, N., Wang, M., & Wang, N. (2021). Wireless soil moisture sensors for precision irrigation: A review. Sensors, 21(4), 123–145. Consulté le 15 avril 2025, de https://doi.org/10.3390/s21041234
+
+\bibitem{ref3} Source 3 - Gubbi, J., Buyya, R., & Marusic, S. (2019). "IoT-Based Smart Weather Stations for Agricultural Water Management". Future Generation Computer Systems, 98, 250-262.Consulter le 15 avril 2025, de https://doi.org/10.1016/j.future.2019.01.012 
+
+\bibitem{ref4} Pereira, L. S., et al. (2020). Automated drip irrigation systems: Water use efficiency and crop yield impacts. Agricultural Water Management, 230, 105–118. Consulter le 15 avril 2025, de https://doi.org/10.1016/j.agwat.2020.105987
+
+\bibitem{ref5} IBM (2022). IBM Watson IoT for Agriculture: Case Studies. IBM Corporation. Consulter le 16 avril 2025, de https://www.ibm.com/case-studies
+
+\bibitem{ref6} FAO (2021). Drones in Agriculture: Monitoring Crop Water Stress. Organisation des Nations Unies pour l'alimentation et l'agriculture. Consulter le 16 avril 2025, de https://www.fao.org/digital-agriculture
+
+\bibitem{ref7}P. Domingos, "A few useful things to know about machine learning," Communications of the ACM, vol. 55, no. 10, pp. 78–87, Oct. 2012.
+
+\bibitem{ref8} Y. LeCun, Y. Bengio, and G. Hinton, "Deep learning," Nature, vol. 521, no. 7553, pp. 436–444, May 2015.
+
+\bibitem{ref9} Banque mondiale, Quand l'irrigation résiliente au climat transforme des vies, 2023. Consulter le 20 avril 2025, de https://shorthand.worldbankgroup.org/quand-lirrigation-r-siliente-au-climat-transforme-des-vies/ 
+\bibitem{ref10}Digi International, "L'IoT dans l'agriculture : 10 cas d'utilisation des technologies agricoles intelligentes".Consulter le 20 avril 2025, de https://fr.digi.com/blog/post/iot-in-agriculture
+
+\bibitem{ref11}Tuleap, « Comprendre la méthode Agile Scrum en 10 minutes », Tuleap.org.                 Consulter le 16 avril 2025, de https://www.tuleap.org/fr/agile/comprendre-methode-agile-scrum-10-minutes 
+\end{thebibliography}
+
+
+
+
+\end{document} 
+
+

@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇹🇳 Clanderyy - Tunisian Irrigation Management</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary-color: #ffa000;
+            --background: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-primary: #263238;
+            --text-secondary: #607d8b;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .last-updated {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .card-unit {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-left: 4px;
+        }
+
+        .gauge-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+
+        .prediction-card {
+            grid-column: span 4;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            color: white;
+        }
+
+        .prediction-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .prediction-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .prediction-time {
+            font-size: 12px;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-active {
+            background-color: var(--success);
+        }
+
+        .status-warning {
+            background-color: var(--warning);
+        }
+
+        .status-danger {
+            background-color: var(--danger);
+        }
+
+        .full-width {
+            grid-column: span 12;
+        }
+
+        .half-width {
+            grid-column: span 6;
+        }
+
+        .third-width {
+            grid-column: span 4;
+        }
+
+        .quarter-width {
+            grid-column: span 3;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .irrigation-status {
+            margin-left: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            .half-width, .third-width, .quarter-width {
+                grid-column: span 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .half-width, .third-width, .quarter-width {
+                grid-column: span 2;
+            }
+            .prediction-card {
+                grid-column: span 2;
+            }
+        }
+
+        /* Animation for value changes */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .value-change {
+            animation: pulse 0.5s ease;
+        }
+
+        /* Tooltip styles */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .multiple-predictions {
+            display: flex;
+            overflow-x: auto;
+            margin-top: 15px;
+            padding: 10px 0;
+        }
+
+        .prediction-item {
+            min-width: 100px;
+            text-align: center;
+            padding: 8px;
+            margin-right: 10px;
+            background-color: rgba(0, 150, 136, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 150, 136, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .prediction-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .prediction-item-time {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .prediction-item-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #009688;
+            margin-bottom: 5px;
+        }
+
+        .prediction-item-trend {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Trend indicators */
+        .trend-up .prediction-item-trend {
+            color: #4caf50;
+        }
+
+        .trend-down .prediction-item-trend {
+            color: #f44336;
+        }
+
+        .trend-stable .prediction-item-trend {
+            color: #ff9800;
+        }
+
+        /* Prediction summary */
+        .prediction-summary {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .prediction-summary.trend-up {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+            border-left: 3px solid #4caf50;
+        }
+
+        .prediction-summary.trend-down {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border-left: 3px solid #f44336;
+        }
+
+        .prediction-summary.trend-stable {
+            background-color: rgba(255, 152, 0, 0.1);
+            color: #ff9800;
+            border-left: 3px solid #ff9800;
+        }
+
+        .irrigation-card {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        }
+
+        .irrigation-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #1976d2;
+        }
+
+        .irrigation-label {
+            text-align: center;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .irrigation-details {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        /* Urgency indicators */
+        .urgency-critical {
+            color: #d32f2f !important;
+        }
+
+        .urgency-high {
+            color: #f57c00 !important;
+        }
+
+        .urgency-medium {
+            color: #0288d1 !important;
+        }
+
+        .urgency-low, .urgency-none {
+            color: #388e3c !important;
+        }
+
+        .urgency-message {
+            font-weight: bold;
+            padding: 3px 6px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* Status indicators for irrigation card */
+        .status-needed {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb) !important;
+        }
+
+        .status-not-needed {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9) !important;
+        }
+
+        .status-critical {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2) !important;
+            border: 1px solid #ef9a9a !important;
+        }
+
+        .status-high {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2) !important;
+            border: 1px solid #ffcc80 !important;
+        }
+
+        .status-medium {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb) !important;
+            border: 1px solid #90caf9 !important;
+        }
+
+        .status-low {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9) !important;
+            border: 1px solid #a5d6a7 !important;
+        }
+
+        /* Header right section */
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        /* Professional Table Styles */
+        .irrigation-table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .irrigation-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .irrigation-summary-table thead {
+            background: linear-gradient(135deg, #009245, #00a855);
+            color: white;
+        }
+
+        .irrigation-summary-table th {
+            padding: 16px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .irrigation-summary-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+        }
+
+        .irrigation-summary-table tbody tr:hover {
+            background-color: #f8fffe;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 146, 69, 0.1);
+        }
+
+        .irrigation-summary-table tbody tr.today-row {
+            background-color: #fff8e1;
+            border-left: 4px solid #ff9500;
+        }
+
+        .irrigation-summary-table td {
+            padding: 14px 12px;
+            border: none;
+            vertical-align: middle;
+        }
+
+        .day-cell {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .day-name {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .today-badge {
+            background: #ff9500;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .date-cell {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .moisture-cell {
+            min-width: 120px;
+        }
+
+        .moisture-value {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .moisture-bar {
+            width: 100%;
+            height: 6px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .moisture-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .irrigation-cell {
+            text-align: center;
+        }
+
+        .irrigation-value {
+            font-weight: 600;
+            color: #009245;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .irrigation-cost {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .status-cell {
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-needed {
+            background-color: #ffe6e6;
+            color: #d32f2f;
+        }
+
+        .status-ok {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        /* Weekly Totals Cards */
+        .weekly-totals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .total-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .total-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .total-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #009245, #00a855);
+            color: white;
+        }
+
+        .total-content {
+            flex: 1;
+        }
+
+        .total-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .total-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* Cost Analysis Table Styles */
+        .cost-analysis-table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 24px 0;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #009245, #00a855);
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .table-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .table-title h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .table-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .cost-analysis-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .cost-analysis-table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .cost-analysis-table th {
+            padding: 16px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+            color: #495057;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .cost-analysis-table tbody tr {
+            border-bottom: 1px solid #f1f3f4;
+            transition: all 0.2s ease;
+        }
+
+        .cost-analysis-table tbody tr:hover {
+            background-color: #f8fffe;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 146, 69, 0.08);
+        }
+
+        .cost-analysis-table tbody tr.today-row {
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9500;
+        }
+
+        .cost-analysis-table tbody tr.irrigation-needed {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+
+        .cost-analysis-table tbody tr.irrigation-ok {
+            background-color: #e8f5e8;
+            border-left: 4px solid #4caf50;
+        }
+
+        .cost-analysis-table td {
+            padding: 16px 12px;
+            border: none;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .day-cell {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .day-name {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .day-date {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .irrigation-cell, .cost-cell, .total-cell, .co2-cell {
+            font-weight: 600;
+        }
+
+        .irrigation-value, .cost-value, .total-value, .co2-value {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .irrigation-volume {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        /* Summary Row Styles */
+        .summary-row {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+            border-top: 2px solid #009245 !important;
+            font-weight: 700;
+        }
+
+        .summary-row td {
+            padding: 20px 12px;
+            border: none;
+        }
+
+        .summary-label {
+            text-align: left !important;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .summary-value {
+            color: #009245;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            color: #d32f2f;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .summary-co2 {
+            color: #ff6f00;
+            font-size: 14px;
+        }
+
+        /* Table Footer */
+        .table-footer {
+            background: #f8f9fa;
+            padding: 16px 24px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* System Specifications */
+        .system-specs {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .specs-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .specs-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #009245;
+        }
+
+        .spec-icon {
+            font-size: 20px;
+        }
+
+        .spec-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .spec-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Rates Table Styles */
+        .rates-table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 24px 0;
+        }
+
+        .rates-header {
+            background: linear-gradient(135deg, #009245, #00a855);
+            color: white;
+            padding: 24px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .rates-header h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .rates-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .rates-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .rates-table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .rates-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            color: #495057;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .rates-table tbody tr {
+            border-bottom: 1px solid #f1f3f4;
+            transition: all 0.2s ease;
+        }
+
+        .rates-table tbody tr:hover {
+            background-color: #f8fffe;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 146, 69, 0.08);
+        }
+
+        .rates-table tbody tr.electricity {
+            border-left: 4px solid #ffc107;
+        }
+
+        .rates-table tbody tr.water {
+            border-left: 4px solid #2196f3;
+        }
+
+        .rates-table tbody tr.co2 {
+            border-left: 4px solid #4caf50;
+        }
+
+        .rates-table tbody tr.power {
+            border-left: 4px solid #ff5722;
+        }
+
+        .rates-table td {
+            padding: 16px 20px;
+            border: none;
+            vertical-align: middle;
+        }
+
+        .rate-type-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rate-icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .rate-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .rate-value-cell {
+            font-weight: 700;
+            font-size: 16px;
+            color: #009245;
+        }
+
+        .rate-unit-cell {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .rate-desc-cell {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Environmental Info Cards */
+        .env-info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .env-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .env-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .env-card.humidity {
+            border-left: 4px solid #2196f3;
+        }
+
+        .env-card.temperature {
+            border-left: 4px solid #ff5722;
+        }
+
+        .env-icon {
+            font-size: 24px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .env-content {
+            flex: 1;
+        }
+
+        .env-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .env-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* 7-Day Table Styles */
+        .seven-day-table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 24px 0;
+        }
+
+        .seven-day-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .seven-day-table thead {
+            background: linear-gradient(135deg, #009245, #00a855);
+            color: white;
+        }
+
+        .seven-day-table th {
+            padding: 16px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            border: none;
+            text-transform: uppercase;
+        }
+
+        .seven-day-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+        }
+
+        .seven-day-table tbody tr:hover {
+            background-color: #f8fffe;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 146, 69, 0.1);
+        }
+
+        .seven-day-table tbody tr.today-row {
+            background-color: #fff8e1;
+            border-left: 4px solid #ff9500;
+        }
+
+        .seven-day-table tbody tr.moisture-good {
+            border-left: 4px solid #34c759;
+        }
+
+        .seven-day-table tbody tr.moisture-medium {
+            border-left: 4px solid #ff9500;
+        }
+
+        .seven-day-table tbody tr.moisture-low {
+            border-left: 4px solid #ff3b30;
+        }
+
+        .seven-day-table td {
+            padding: 14px 12px;
+            border: none;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .seven-day-table .day-cell {
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .seven-day-table .day-name {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .seven-day-table .today-badge {
+            background: #ff9500;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .seven-day-table .date-cell {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .seven-day-table .temp-value,
+        .seven-day-table .humidity-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .seven-day-table .moisture-value {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .seven-day-table .irrigation-value {
+            font-weight: 600;
+            color: #009245;
+            font-size: 15px;
+        }
+
+        .seven-day-table .cost-value {
+            font-weight: 600;
+            color: #d32f2f;
+        }
+
+        .seven-day-table .co2-value {
+            font-weight: 600;
+            color: #ff6f00;
+            font-size: 12px;
+        }
+
+        /* Weekly Totals Summary */
+        .weekly-totals-summary {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .totals-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .totals-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .totals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .total-summary-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s ease;
+            border-left: 4px solid #009245;
+        }
+
+        .total-summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .total-summary-card.irrigation {
+            border-left-color: #2196f3;
+        }
+
+        .total-summary-card.cost {
+            border-left-color: #d32f2f;
+        }
+
+        .total-summary-card.co2 {
+            border-left-color: #ff6f00;
+        }
+
+        .total-summary-icon {
+            font-size: 24px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .total-summary-content {
+            flex: 1;
+        }
+
+        .total-summary-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .total-summary-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 768px) {
+            .env-info-cards {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .rates-table th,
+            .rates-table td {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            .cost-analysis-table th,
+            .cost-analysis-table td {
+                padding: 12px 8px;
+                font-size: 13px;
+            }
+
+            .seven-day-table th,
+            .seven-day-table td {
+                padding: 10px 6px;
+                font-size: 12px;
+            }
+
+            .seven-day-table-container {
+                overflow-x: auto;
+            }
+
+            .totals-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .weekly-totals {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        /* Status message styles */
+        .status-message {
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-top: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .status-message.loading {
+            background-color: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .status-message.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #2e7d32;
+        }
+
+        .status-message.error {
+            background-color: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #c62828;
+        }
+
+        /* Notification Styles */
+        .notification-container {
+            position: relative;
+            display: inline-block;
+            margin-right: 16px;
+        }
+
+        .btn-notification {
+            position: relative;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-notification:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            color: var(--primary-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background-color: #ff3b30;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        .notification-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            min-width: 320px;
+            max-width: 400px;
+            z-index: 1000;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .notification-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #ff3b30, #ff6b6b);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .notification-header h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .notification-content {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: background-color 0.2s ease;
+        }
+
+        .notification-item:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .notification-text {
+            flex: 1;
+        }
+
+        .notification-text strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .notification-text p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Urgent notification styles */
+        .notification-item.urgent {
+            background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(255, 107, 107, 0.1));
+            border-left: 4px solid #ff3b30;
+        }
+
+        .notification-item.warning {
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.1), rgba(255, 173, 51, 0.1));
+            border-left: 4px solid #ff9500;
+        }
+
+        .notification-item.info {
+            background: linear-gradient(135deg, rgba(52, 199, 89, 0.1), rgba(90, 200, 250, 0.1));
+            border-left: 4px solid #34c759;
+        }
+
+        /* Cost Analysis Table Styles */
+        .cost-analysis-table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin: 24px 0;
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #009245, #00B855);
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .table-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .table-title h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .table-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .cost-analysis-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .cost-analysis-table th {
+            background: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 2px solid #e9ecef;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cost-analysis-table td {
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 1px solid #f1f3f4;
+            vertical-align: middle;
+        }
+
+        .cost-analysis-table tbody tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        .cost-analysis-table tbody tr:hover {
+            background-color: rgba(0, 146, 69, 0.05);
+        }
+
+        .day-column { min-width: 100px; }
+        .irrigation-column { min-width: 120px; }
+        .cost-column { min-width: 100px; }
+        .total-column { min-width: 120px; }
+        .status-column { min-width: 80px; }
+
+        .day-cell {
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        .day-cell small {
+            display: block;
+            font-size: 11px;
+            color: #8e8e93;
+            margin-top: 2px;
+        }
+
+        .irrigation-cell {
+            font-weight: 600;
+            color: #009245;
+        }
+
+        .irrigation-cell small {
+            display: block;
+            font-size: 11px;
+            color: #8e8e93;
+            margin-top: 2px;
+        }
+
+        .cost-cell {
+            font-weight: 500;
+            color: #1d1d1f;
+        }
+
+        .total-cell {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .total-cell.high-cost {
+            color: #ff3b30;
+        }
+
+        .total-cell.low-cost {
+            color: #009245;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: white;
+            font-size: 16px;
+        }
+
+        .status-badge.critical { background-color: #ff3b30; }
+        .status-badge.urgent { background-color: #ff9500; }
+        .status-badge.needed { background-color: #ffcc02; }
+        .status-badge.optimal { background-color: #34c759; }
+        .status-badge.not-needed { background-color: #8e8e93; }
+
+        .summary-row {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
+            border-top: 2px solid #009245 !important;
+        }
+
+        .summary-row td {
+            font-weight: 600;
+            padding: 20px 12px;
+            border-bottom: none !important;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: #1d1d1f;
+        }
+
+        .summary-value {
+            font-size: 14px;
+            color: #1d1d1f;
+        }
+
+        .summary-total {
+            font-size: 16px;
+            font-weight: 700;
+            color: #009245;
+        }
+
+        .summary-co2 {
+            font-size: 12px;
+            color: #8e8e93;
+        }
+
+        .table-footer {
+            padding: 16px 24px;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #8e8e93;
+        }
+
+        .footer-info i {
+            color: #009245;
+        }
+
+        /* Responsive table */
+        @media (max-width: 768px) {
+            .table-wrapper {
+                font-size: 12px;
+            }
+
+            .cost-analysis-table th,
+            .cost-analysis-table td {
+                padding: 12px 8px;
+            }
+
+            .table-title h2 {
+                font-size: 18px;
+            }
+        }
+
+        /* Professional Cost Breakdown Styles */
+        .professional-cost-breakdown {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            overflow: hidden;
+            border: 1px solid #e0e7ff;
+        }
+
+        .breakdown-header {
+            background: linear-gradient(135deg, #009245 0%, #00B855 100%);
+            padding: 24px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-icon {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-icon i {
+            font-size: 24px;
+        }
+
+        .header-text h3 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .header-text p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .refresh-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .professional-table-container {
+            overflow-x: auto;
+            background: white;
+        }
+
+        .professional-cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .professional-cost-table thead tr {
+            background: linear-gradient(135deg, #009245 0%, #00B855 100%);
+        }
+
+        .professional-cost-table th {
+            padding: 20px 16px;
+            text-align: left;
+            border-bottom: 2px solid #009245;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .th-content {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .th-content i {
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        .day-column {
+            width: 25%;
+        }
+
+        .cost-column {
+            width: 25%;
+            text-align: center;
+        }
+
+        .cost-column.water .th-content i {
+            color: #3b82f6;
+        }
+
+        .cost-column.electricity .th-content i {
+            color: #f59e0b;
+        }
+
+        .cost-column.co2 .th-content i {
+            color: #10b981;
+        }
+
+        .professional-tbody .professional-row {
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .professional-row:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .professional-row.today-row {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border-left: 4px solid #009245;
+        }
+
+        .professional-row.today-row:hover {
+            background: linear-gradient(135deg, #bbf7d0 0%, #86efac 100%);
+        }
+
+        .professional-day-cell {
+            padding: 20px 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .day-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+        }
+
+        .day-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1e293b;
+        }
+
+        .day-name.today-text {
+            color: #009245;
+            font-weight: 700;
+        }
+
+        .day-date {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .today-indicator {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #009245;
+        }
+
+        .today-indicator i {
+            font-size: 18px;
+        }
+
+        .professional-cost-cell {
+            padding: 20px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .cost-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .cost-icon {
+            font-size: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cost-icon.water {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+        }
+
+        .cost-icon.electricity {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        }
+
+        .cost-icon.co2 {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        }
+
+        .cost-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .cost-value {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1e293b;
+            line-height: 1;
+        }
+
+        .cost-unit {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .breakdown-header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .professional-cost-table {
+                font-size: 14px;
+            }
+
+            .professional-day-cell,
+            .professional-cost-cell {
+                padding: 16px 12px;
+            }
+
+            .cost-container {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .cost-details {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <img src="{{ url_for('static', filename='assets/smallders-logo.jpg') }}" alt="Smallders Logo" class="loading-logo">
+            <h1>SMALLDERS</h1>
+            <p>🇹🇳 Tunisian Irrigation Management System</p>
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <p class="loading-text">Connecting to your irrigation system...</p>
+        </div>
+    </div>
+
+    <!-- Authentication Container -->
+    <div id="auth-container" class="auth-container hidden">
+        <!-- Login Form -->
+        <div id="login-form" class="auth-form">
+            <div class="auth-header">
+                <img src="{{ url_for('static', filename='assets/smallders-logo.jpg') }}" alt="Smallders Logo" class="auth-logo">
+                <h1 class="auth-title">SMALLDERS</h1>
+                <p class="auth-subtitle">🇹🇳 Tunisian Irrigation Management</p>
+            </div>
+
+            <form id="loginForm" class="form">
+                <div class="form-group">
+                    <label for="loginUsername">Username or Email</label>
+                    <input type="text" id="loginUsername" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="loginPassword" name="password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                            <i class="material-icons">visibility</i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="material-icons">login</i>
+                    Sign In
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" onclick="showSignup()">Sign up here</a>
+                </p>
+            </form>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" class="auth-form hidden">
+            <div class="auth-header">
+                <img src="{{ url_for('static', filename='assets/smallders-logo.jpg') }}" alt="Smallders Logo" class="auth-logo">
+                <h1 class="auth-title">SMALLDERS</h1>
+                <p class="auth-subtitle">🇹🇳 Join Tunisian Irrigation Network</p>
+            </div>
+
+            <form id="signupForm" class="form">
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="signupPassword" name="password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')">
+                            <i class="material-icons">visibility</i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="material-icons">person_add</i>
+                    Create Account
+                </button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="#" onclick="showLogin()">Sign in here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <img src="{{ url_for('static', filename='assets/smallders-logo.jpg') }}" alt="Smallders Logo" class="sidebar-logo">
+                <div class="sidebar-title">
+                    <h3>SMALLDERS</h3>
+                    <p>🇹🇳 Tunisia</p>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="dashboard">
+                    <i class="mdi mdi-view-dashboard"></i>
+                    <span>Dashboard</span>
+                </li>
+
+
+                <li class="menu-item" data-page="costs">
+                    <i class="mdi mdi-currency-usd"></i>
+                    <span>Costs & CO₂</span>
+                </li>
+                <li class="menu-item" data-page="settings">
+                    <i class="mdi mdi-cog"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="material-icons">person</i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">User</span>
+                        <span class="user-role">Farmer</span>
+                    </div>
+                </div>
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="material-icons">logout</i>
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="material-icons">menu</i>
+                    </button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="top-bar-right">
+                    <!-- Notification Bell -->
+                    <div class="notification-container">
+                        <button class="btn btn-notification" id="notificationBtn" onclick="toggleNotifications()">
+                            <i class="material-icons" id="notificationIcon">notifications</i>
+                            <span class="notification-badge" id="notificationBadge" style="display: none;">!</span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown" style="display: none;">
+                            <div class="notification-header">
+                                <h3>🚨 Irrigation Alerts</h3>
+                            </div>
+                            <div class="notification-content" id="notificationContent">
+                                <div class="notification-item">
+                                    <div class="notification-icon">💧</div>
+                                    <div class="notification-text">
+                                        <strong>No urgent alerts</strong>
+                                        <p>All systems operating normally</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="connection-status" class="connection-status">
+                        <i class="material-icons">wifi</i>
+                        <span>Connected</span>
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div id="page-content" class="page-content">
+                <!-- Dashboard content will be loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/clanderyy-app.js') }}"></script>
+    <script>
+        // Global functions for HTML onclick handlers
+        function toggleSidebar() {
+            appState.sidebarOpen = !appState.sidebarOpen;
+            updateSidebarState();
+        }
+
+
+
+        function logout() {
+            AuthManager.logout();
+        }
+
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            const isVisible = dropdown.style.display !== 'none';
+            dropdown.style.display = isVisible ? 'none' : 'block';
+
+            // Close dropdown when clicking outside
+            if (!isVisible) {
+                document.addEventListener('click', function closeDropdown(e) {
+                    if (!e.target.closest('.notification-container')) {
+                        dropdown.style.display = 'none';
+                        document.removeEventListener('click', closeDropdown);
+                    }
+                });
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('signup-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+
+        function showSignup() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('signup-form').classList.remove('hidden');
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        function updateSidebarState() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+
+            if (appState.isMobile) {
+                if (appState.sidebarOpen) {
+                    sidebar.classList.add('mobile-open');
+                    showSidebarOverlay();
+                } else {
+                    sidebar.classList.remove('mobile-open');
+                    hideSidebarOverlay();
+                }
+            } else {
+                if (appState.sidebarOpen) {
+                    sidebar.classList.remove('collapsed');
+                    mainContent.classList.remove('expanded');
+                } else {
+                    sidebar.classList.add('collapsed');
+                    mainContent.classList.add('expanded');
+                }
+            }
+        }
+
+        function showSidebarOverlay() {
+            let overlay = document.querySelector('.sidebar-overlay');
+            if (!overlay) {
+                overlay = document.createElement('div');
+                overlay.className = 'sidebar-overlay';
+                overlay.addEventListener('click', () => {
+                    appState.sidebarOpen = false;
+                    updateSidebarState();
+                });
+                document.body.appendChild(overlay);
+            }
+            overlay.classList.add('active');
+        }
+
+        function hideSidebarOverlay() {
+            const overlay = document.querySelector('.sidebar-overlay');
+            if (overlay) {
+                overlay.classList.remove('active');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <i class="material-icons">${getToastIcon(type)}</i>
+                <span>${message}</span>
+            `;
+
+            const container = document.getElementById('toast-container');
+            container.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => toast.classList.add('show'), 100);
+
+            // Remove after duration
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    if (container.contains(toast)) {
+                        container.removeChild(toast);
+                    }
+                }, 300);
+            }, CONFIG.TOAST_DURATION);
+        }
+
+        function getToastIcon(type) {
+            switch (type) {
+                case 'success': return 'check_circle';
+                case 'error': return 'error';
+                case 'warning': return 'warning';
+                case 'info': return 'info';
+                default: return 'info';
+            }
+        }
+
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🇹🇳 Initializing SMALLDERS Web Application...');
+
+            // Check for mobile
+            appState.isMobile = window.innerWidth <= 768;
+
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                const wasMobile = appState.isMobile;
+                appState.isMobile = window.innerWidth <= 768;
+
+                if (wasMobile !== appState.isMobile) {
+                    appState.sidebarOpen = !appState.isMobile;
+                    updateSidebarState();
+                }
+            });
+
+            // Initialize authentication
+            AuthManager.init();
+        });
+    </script>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+</body>
+</html>
